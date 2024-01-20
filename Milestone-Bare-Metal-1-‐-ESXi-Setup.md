@@ -2,10 +2,10 @@
 
 ## Setup
 ### Access the server console iKVM
-(add screenshots and stuff here)
+Access server via `192.168.7.52` through a web browser
 
 ### Boot to an ESXi8 Installer USB Stick
-The first step was to deploy the hypervisor on the server using a USB stick and Rufus.
+Deploy the hypervisor on the server using a USB stick and Rufus.
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/5aed3d59-bbc1-4d98-8adb-3ff369243bf7)
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/bc6ce1cf-6598-4a26-8fc6-4aba76af35ea)
