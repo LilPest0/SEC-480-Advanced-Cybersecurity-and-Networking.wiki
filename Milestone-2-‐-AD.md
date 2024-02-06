@@ -62,8 +62,8 @@ Get-NetIPConfiguration
 ```
 
 ```
-New-NetIPAddress -InterfaceIndex 13 -IPAddress 10.0.17.4 -PrefixLength 24 -DefaultGateway 10.0.17.2
-Set-DnsClientServerAddress -InterfaceIndex 13 -ServerAddresses 10.0.17.2
+New-NetIPAddress -InterfaceIndex 5 -IPAddress 10.0.17.4 -PrefixLength 24 -DefaultGateway 10.0.17.2
+Set-DnsClientServerAddress -InterfaceIndex 5 -ServerAddresses 10.0.17.2
 Get-NetIPConfiguration
 ```
 
