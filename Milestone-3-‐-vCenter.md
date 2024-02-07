@@ -42,15 +42,21 @@ Stage 2 VMWare Install Wizard
 
 - Click on vCenter link and log in
 
-
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/852a47c2-4a05-49a9-b548-0a7584f1d6c2)
 
 ### Setting Up vSphere
 
-- Right click 10.0.17.3 and make New Datacenter
+- Right click vcenter.benji.local and make New Datacenter
 - 480-DevOps-DataCenter
 - Right click on datacenter and add host
 - Go through wizard
 
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/d1447031-4d18-44cc-8164-86197e8ddad9)
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/d14cc2fc-b972-4409-bf3e-ce2edf1ed20a)
+
 ### Screenshot
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/b3401992-11c5-4185-9a73-0399df742356)
 
 
