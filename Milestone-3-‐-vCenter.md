@@ -42,7 +42,7 @@ Stage 2 VMWare Install Wizard
 
 - Click on vCenter link and log in
 
-progress in demo video: 7:36
+
 
 ### Setting Up vSphere
 
