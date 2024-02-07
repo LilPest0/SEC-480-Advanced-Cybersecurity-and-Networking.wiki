@@ -13,7 +13,7 @@ wget http://192.168.3.120:8000/SW_DVD9_Win_Server_STD_CORE_2019_1909.4_64Bit_Eng
 - In vCenter, create new virtual machine.
 - Set name and OS
 - Select storage
-- Settings (Thin Provisioning, VM Network as Network Adapter.
+- Settings (Thin Provisioning, VM Network as Network Adapter
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/543ec8a3-6251-45f8-9a62-bda828b158f8)
 
