@@ -35,15 +35,14 @@ cd /media/benji/VMWare VCSA/vcsa-ui-installer/lin64
 - Finish install
 
 Stage 2 VMWare Install Wizard
-- vCenter Server Config:
 
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/e96b5ae1-5c0a-4e0b-8672-e9315f1533be)
 
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/2cbab24d-db55-4958-a835-7502b72df293)
 
-- SSO Config:
-- Config CEIP:
 - Click on vCenter link and log in
 
-
+progress in demo video: 7:36
 
 ### Setting Up vSphere
 
