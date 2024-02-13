@@ -50,6 +50,44 @@ On dc1:
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/c76ac430-cf41-45f8-ad4d-23ae741915d5)
 
 ## Copy AD cert to xubuntu-wan
+- Find the Cert Filepath and move it to Downloads
+```
+scp C:\Users\deployer\Downloads\benji-DC1-CA.p12 benji@10.0.17.100:/home/benji/Documents
+```
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/7440f02e-7c35-41da-b5e6-f1eecf3e32c9)
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/543b3875-05cd-44dc-b111-77e4eacd2519)
+
+- Import and activate cert
+```
+sudo openssl pkcs12 -in /home/benji/Documents/benji-DC1-CA.p12 -clcerts -nokeys -out benjicert.pem
+ls
+```
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/3d827a5c-510b-4b86-a4c8-8cef84e4f076)
+
+- Import and activate cert
+```
+sudo -i
+cd /etc/ssl/private
+ls
+sudo openssl pkcs12 -in /home/benji/Documents/benji-DC1-CA.p12 -nocerts -out benjikey.pem
+sudo openssl rsa -in benjikey.pem -out benjikey-nopass.pem
+chmod 600 /etc/ssl/private/benjikey.pem
+chmod 600 /etc/ssl/certs/benjicert.pem
+cd ..
+nano openssl.cnf
+```
+
+This is where it gets goofy
+
+
+
+
+
+
+
 
 
 
