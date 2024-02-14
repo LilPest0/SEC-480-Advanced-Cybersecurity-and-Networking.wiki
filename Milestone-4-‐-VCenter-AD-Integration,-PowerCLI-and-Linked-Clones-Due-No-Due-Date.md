@@ -77,10 +77,13 @@ sudo openssl rsa -in benjikey.pem -out benjikey-nopass.pem
 chmod 600 /etc/ssl/private/benjikey.pem
 chmod 600 /etc/ssl/certs/benjicert.pem
 cd ..
-nano openssl.cnf
+openssl s_client -connect DC1.benji.local:636 -showcerts
 ```
 
-This is where it gets goofy
+Copy your certificate to a text file called `benji.cert`
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/1af35d56-5572-49e1-8747-e28ed072aec2)
+
 
 
 
