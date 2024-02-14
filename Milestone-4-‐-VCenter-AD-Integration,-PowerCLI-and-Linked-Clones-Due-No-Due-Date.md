@@ -90,7 +90,13 @@ Copy your certificate to a text file called `benji.cert`
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/0015d7d8-3d3a-420d-a0e5-07d124738596)
 
+### Deliverable 1 - Show the Active Directory based SSO login banner in the upper right corner of vcenter
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/49c64300-3d90-427f-a044-96ab8c3d0183)
+
 ## Milestone 4.2 Powershell, PowerCLI and Our First Clone
+
+
 
 
 
