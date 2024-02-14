@@ -1,5 +1,5 @@
-# Milestone 4.1 Active Directory LDAPs SSO Provider
-## LDAPS
+## Milestone 4.1 Active Directory LDAPs SSO Provider
+### LDAPS
 - In Powershell as admin on dc1:
 ```
 Install-WindowsFeature Adcs-Cert-Authority -IncludeManagementTools
@@ -22,7 +22,7 @@ netstat -ano | findstr 636
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/bbc2d7d1-8861-4ecc-843f-35f5182c8194)
 
-## Join Active Directory Domain to vCenter
+### Join Active Directory Domain to vCenter
 - Go to vSphere in xubuntu-wan > Menu > Administration
 - Single Sign On > Configuration > Identity Provider > Active Directory Domain
 
@@ -49,7 +49,7 @@ On dc1:
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/c76ac430-cf41-45f8-ad4d-23ae741915d5)
 
-## Copy AD cert to xubuntu-wan
+### Copy AD cert to xubuntu-wan
 - Find the Cert Filepath and move it to Downloads
 ```
 scp C:\Users\deployer\Downloads\benji-DC1-CA.p12 benji@10.0.17.100:/home/benji/Documents
@@ -83,6 +83,18 @@ openssl s_client -connect DC1.benji.local:636 -showcerts
 Copy your certificate to a text file called `benji.cert`
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/1af35d56-5572-49e1-8747-e28ed072aec2)
+
+- Go to vCenter on xubuntu-wan
+- Go to administration, then single sign on configuration
+- Add identity source
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/0015d7d8-3d3a-420d-a0e5-07d124738596)
+
+## Milestone 4.2 Powershell, PowerCLI and Our First Clone
+
+
+
+
 
 
 
