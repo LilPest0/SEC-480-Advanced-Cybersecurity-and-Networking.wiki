@@ -55,8 +55,6 @@ Stage 2 VMWare Install Wizard
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/d14cc2fc-b972-4409-bf3e-ce2edf1ed20a)
 
-### Screenshot
-
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/b3401992-11c5-4185-9a73-0399df742356)
 
 
