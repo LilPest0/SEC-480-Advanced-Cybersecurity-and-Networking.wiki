@@ -15,6 +15,9 @@ Install-AdcsCertificationAuthority -CAType EnterpriseRootCa -CACommonName dc1Cer
 netstat -ano | findstr 636
 ```
 
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/748b8768-489b-47e8-ab9a-ead03288e455)
+
+
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/db61197a-5b2d-4422-a56a-9ef4119317cb)
 
 - Go to AD CS in Server Manager, dc1 > Certification Authority
@@ -183,6 +186,11 @@ sudo chown benji:benji cloner.ps1
 ./cloner.ps1
 Get-VM
 ```
+
+## Milestone 4.3 Ubuntu Server Base VM and Linked Clone
+
+
+
 
 
 
