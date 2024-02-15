@@ -96,10 +96,80 @@ Copy your certificate to a text file called `benji.cert`
 
 ## Milestone 4.2 Powershell, PowerCLI and Our First Clone
 
+- Ansible
+
+xubuntu-wan:
+```
+sudo apt install sshpass python3-paramiko git
+sudo apt-add-repository ppa:ansible/ansible
+sudo apt update
+sudo apt install ansible
+ansible --version
+cat >> ~/.ansible.cfg << EOF                                                               
+host_key_checking = false
+EOF
+```
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/b3438d08-1447-49ed-ad21-920a7c984d3d)
 
 
+- PowerCLI
 
+```
+sudo snap install powershell --classic
+pwsh
+Write-Host $PSVersionTable
+Install-Module VMware.PowerCLI -Scope CurrentUser
+Get-Module VMware.PowerCLI -ListAvailable
+Set-PowerCLIConfiguration -InvalidCertificateAction Ignore
+Set-PowerCLIConfiguration -Scope User -ParticipateInCEIP $false
+```
 
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/cb5d451a-4fda-4993-a3db-d8bbf15207f0)
+
+- Connect to vcenter
+```
+$vcenter="vcenter.benji.local"
+Connect-VIServer -server $vcenter
+```
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/28d1cb22-0965-429c-8bac-cafd00cf0b3d)
+
+- See VMs and Set Snapshots as VMs
+```
+Get-VM
+$vm = Get-VM -Name dc1
+$vm
+$snapshot = Get-Snapshot -VM $vm -Name "Base-dc1"
+Get-VMHost
+$vmhost = Get-VMHost -Name "192.168.7.19"
+$vmhost
+Get-DataStore
+$ds = Get-DataStore -Name "datastore1"
+$ds
+```
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/83793d7a-4f27-418a-94d4-197a2d17cf1e)
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/b9967c9d-1c4f-4024-a995-35ad14f08234)
+
+- Make Linked CLone
+
+```
+$linkedClone = "{0}.linked" -f $vm.name
+$linkedClone
+$linkedVM = New-VM -LinkedClone -Name $linkedClone -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds
+$newvm = New-VM -Name "server.2019.gui.base" -VM $linkedVM -VMHost $vmhost -Datastore $ds
+$newvm
+$newvm | New-Snapshot -Name "Base"
+Get-VM
+$linkedvm | Remove-VM
+Get-VM
+```
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/0cb6d4af-dd53-49b4-811d-27cb0b83b8c3)
+
+- Cloner.ps1
 
 
 
