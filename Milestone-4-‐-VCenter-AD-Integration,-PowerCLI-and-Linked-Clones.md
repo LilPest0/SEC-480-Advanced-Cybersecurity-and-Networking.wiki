@@ -171,6 +171,18 @@ Get-VM
 
 - Cloner.ps1
 
+```
+nano cloner.ps1
+```
+
+- Paste in [Cloner.ps1](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/blob/main/cloner.ps1) script
+
+```
+ls -l
+sudo chown cloner.ps1
+./cloner.ps1
+Get-VM
+```
 
 
 
