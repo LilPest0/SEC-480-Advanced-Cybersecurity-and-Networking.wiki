@@ -198,8 +198,12 @@ Get-VM
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/fa5368d7-94b2-4860-a9d1-dd8836b4c379)
 
-
-
+SSH into the ESXi Server
+```
+ssh root@192.168.7.19
+cd vmfs/volumes/datastore2/isos
+wget http://192.168.3.120:8000/ubuntu-22.04.1-live-server-amd64.iso
+```
 
 
 
