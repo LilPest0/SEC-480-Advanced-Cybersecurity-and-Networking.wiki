@@ -198,12 +198,73 @@ Get-VM
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/fa5368d7-94b2-4860-a9d1-dd8836b4c379)
 
-SSH into the ESXi Server
+- Make new VM with xubuntu
+
+https://mu.releases.ubuntu.com/22.04.1/
+https://greenmountaincyber.com/docs/topics/vmware/base-vms/ubuntu-server/
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/e164158b-3679-4ad7-871c-a8c80cc9c8c7)
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/ae7ea1ab-e8e6-461a-a1cc-9d5346ea2d3e)
+
+- Power on and open console
+- Go through wizard with defaults
+- Create a rangeuser profile
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/e7d9a6bc-1a0a-4fd1-a4f5-90b6ae06a8e8)
+
+- No snaps
+- Finish install and reboot
+
+When install is complete:
 ```
-ssh root@192.168.7.19
-cd vmfs/volumes/datastore2/isos
-wget http://192.168.3.120:8000/ubuntu-22.04.1-live-server-amd64.iso
+sudo sysctl -w net.ipv6.conf.all.disable_ipv6=1
+sudo sysctl -w net.ipv6.conf.default.disable_ipv6=1
+sudo sysctl -w net.ipv6.conf.lo.disable_ipv6=1
+
+sudo -i
+wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-server.sh
+ls
+cat ubuntu-server.sh
+ls -l
+chmod +x ubuntu-server.sh
+./ubuntu-server.sh
+ls
 ```
+[]
+
+- Remove everything but snap
+```
+rm ubuntu-server.sh
+ls
+shutdown
+```
+
+- Go back to vsphere, change xubuntu-base from Datastore ISO to Host Device
+- Take snapshot
+[]
+
+- Move vm to the BASEVM folder
+
+## Use powercli to make an Ubuntu linked clone
+On xubuntu-wan:
+```
+pwsh
+$vcenter="vcenter.benji.local"
+Connect-VIServer -server $vcenter
+nano awxCloner.ps1
+ls -l
+./awxCloner.ps1
+Get-VM
+```
+[]
+
+In vSphere, move new awx vm to PROD
+[]
+
+## Proof
+
+
 
 
 
