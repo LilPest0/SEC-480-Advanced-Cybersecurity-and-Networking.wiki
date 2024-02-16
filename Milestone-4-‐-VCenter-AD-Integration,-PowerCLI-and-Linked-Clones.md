@@ -188,6 +188,17 @@ Get-VM
 ```
 
 ## Milestone 4.3 Ubuntu Server Base VM and Linked Clone
+### Create an Ubuntu 22.04.1 VM
+
+- On xubuntu-wan, go to vSphere
+- Hamburger menu > Inventory > 480-Benji > New Folder > New VM & Template Editor
+- Move VMs to respective folders
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/cfef1b20-2a67-4be6-90f5-fa35e721cb27)
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/fa5368d7-94b2-4860-a9d1-dd8836b4c379)
+
+
 
 
 
