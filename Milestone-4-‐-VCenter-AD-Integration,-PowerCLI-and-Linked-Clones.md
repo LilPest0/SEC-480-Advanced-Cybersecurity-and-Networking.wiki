@@ -277,8 +277,32 @@ In vSphere, move new VM to PROD
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/c8a451cb-8979-4873-a176-933cb7b48cc2)
 
-## Proof
+## Deliverables
+### Deliverable 1.  Show the Active Directory based SSO login banner in the upper right corner of vcenter
 
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/382d5112-b059-4f4b-9e4f-faa5355989df)
+
+### Deliverable 2.  Show the extracted base VMs from vyos, dc1 and xubuntu.  Show the code you used to perform that extraction with a sample run.
+
+xubuntu-WAN:
+```
+pwsh
+$vcenter="vcenter.benji.local"
+Connect-VIServer -server $vcenter
+nano cloner.ps1
+./cloner.ps1
+```
+
+[]
+
+Added this line to the end of cloner.ps1:
+`cloner -originalVM "480-FW" -snapshotOG "Base-VYOS-FW" -newVM "demo"`
+
+### Deliverable 3. Show the awx linked clone.  It should pick up a DHCP ip address on 480-WAN
+
+`ip a`
+
+[]
 
 
 
