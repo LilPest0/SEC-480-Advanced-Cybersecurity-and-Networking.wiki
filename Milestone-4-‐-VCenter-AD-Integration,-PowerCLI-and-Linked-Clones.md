@@ -231,20 +231,34 @@ chmod +x ubuntu-server.sh
 ./ubuntu-server.sh
 ls
 ```
-[]
 
+Ooooh purple
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/bf73d9a3-66cf-4f33-9d23-e44d4c6c552e)
+
+- Enter
 - Remove everything but snap
+
 ```
 rm ubuntu-server.sh
 ls
 shutdown
+poweroff
 ```
 
-- Go back to vsphere, change xubuntu-base from Datastore ISO to Host Device
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/cd87168b-c9a6-46c8-8c41-7a9c46b07fc6)
+
+- Go back to vsphere, change xubuntu-base from Datastore ISO to Host Device\
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/6ad6bce6-00a6-4a88-ac63-80d13a584a14)
+
 - Take snapshot
-[]
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/8b31be24-1c25-4964-8510-6c86edf45caf)
 
 - Move vm to the BASEVM folder
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/449a851f-4f22-4b2a-a7c1-5a2952378d8e)
 
 ## Use powercli to make an Ubuntu linked clone
 On xubuntu-wan:
@@ -252,15 +266,16 @@ On xubuntu-wan:
 pwsh
 $vcenter="vcenter.benji.local"
 Connect-VIServer -server $vcenter
-nano awxCloner.ps1
+nano cloner2.ps1
 ls -l
-./awxCloner.ps1
+./cloner2.ps1
 Get-VM
 ```
-[]
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/de5e3308-395a-457b-9931-1450465dae8d)
 
-In vSphere, move new awx vm to PROD
-[]
+In vSphere, move new VM to PROD
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/c8a451cb-8979-4873-a176-933cb7b48cc2)
 
 ## Proof
 
