@@ -291,9 +291,10 @@ $vcenter="vcenter.benji.local"
 Connect-VIServer -server $vcenter
 nano cloner.ps1
 ./cloner.ps1
+Get-VM
 ```
 
-[]
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/e77b4c5f-864f-4c06-aad7-7c5b37458551)
 
 Added this line to the end of cloner.ps1:
 `cloner -originalVM "480-FW" -snapshotOG "Base-VYOS-FW" -newVM "demo"`
