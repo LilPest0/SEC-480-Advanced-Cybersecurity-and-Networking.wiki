@@ -302,8 +302,7 @@ Added this line to the end of cloner.ps1:
 
 `ip a`
 
-[]
-
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/47e794cf-c4b3-4df0-af24-eed52fe6c919)
 
 
 
