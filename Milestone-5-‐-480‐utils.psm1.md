@@ -1,14 +1,5 @@
 ## Setup
-### Step 1. Register VMware IT Academy Account
-
-
-### Step 2. Requesting a License from VMware/D2l Brightspace Site
-Once you have a VMware IT Academy account - you can request a license from the VMware IT Academy Software Licensing Brightspace Site: https://itacademy.vmware.com/catalog?pagename=Software-Licenses-Repository
-
-From that page, request the appropriate license:
-E.g. For NET/SEC/SYS-480 DevOps: vSphere 8.x Enterprise Plus
-
-### Step 3. Applying License to ESXi Host
+### Using the keys that Ryan sent us
 Log into web client for host:
 
 
@@ -33,4 +24,8 @@ Log into vcenter, go to Administration - Licensing - Licenses - and select Add, 
 ### Assign License to vcenter
 
 ***
+
+### Install vscode on xubuntu-wan as well as the powershell extension
+
+
 
