@@ -8,13 +8,11 @@ Select Assign License and copy the license key from the e-mail - Check License a
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/ee815135-a7ed-45df-adc6-059bd88bcb4f)
 
-Assign the evaluation license
+### Assign the license
 
-![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/41de2fdd-f3e8-46a1-8b74-434d2d3f0fd2)
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/35657b62-9351-41de-ab30-a4c0d8d583af)
 
-![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/c4c70ec1-4443-4ca7-80c0-d96024318cf0)
-
-### Assign License to vcenter
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/b75cbfba-7492-41bf-8aea-b035a0bd3a51)
 
 ***
 
