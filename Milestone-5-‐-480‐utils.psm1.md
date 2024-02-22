@@ -84,9 +84,9 @@ Hit Commit
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/13619859-d2ce-414b-8b68-53a6fc22217a)
 
-'''
+```
 git commit -m 'commit'
-'''
+```
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/05a4646e-ef51-4d3e-8c8d-7b4243e563bc)
 
@@ -96,6 +96,117 @@ git commit -m 'commit'
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/dec6dee7-04b4-49f5-aac3-de2f02441168)
 
+- Add this to 480-utils.psm1, then save and restart VSCode
+```
+function 480Connect([string] $server){
+    $conn = $global:DefaultVIServer
+    if ($conn){
+        $msg = 'Already Connected to: {0}' -f $conn
 
+        Write-Host -ForegroundColor Green $msg
+    }
+    else{
+        $conn = Connect-VIServer -Server $server
+    }
+}
+```
 
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/df4cc145-74c6-40cb-8e86-c490995b02c3)
+
+In VSCode terminal:
+```
+Import-Module '480-utils' -Force
+480Connect -server 'vcenter.benji.local'
+480Banner
+```
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/1b563255-9342-49a7-a4d5-2e81e9867ef3)
+
+### JSON
+
+c```
+touch 480driver.ps1
+touch 480.json
+```
+
+In 480driver.ps1:
+```
+Import-Module '480-utils' -Force
+480Banner
+```
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/8682dc8b-2591-41f7-8ceb-294a28bf06cf)
+
+In 480.json:
+```
+{
+    "vcenter_server" : "vcenter.benji.local"
+}
+```
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/03785c71-e5ad-4e9d-a8fb-abcb239842f1)
+
+Add this to 480-utils.psm1:
+```
+function Get-480Config([string] $config_path){
+    Write-Host "Reading " $config_path
+    $conf = $null
+    if (Test-Path $config_path){
+        $conf = (Get-Content -Raw -Path $config_path | ConvertFrom-Json)
+        $msg = "Using configuration at {0}" -f $config_path
+        Write-Host -ForegroundColor Green $msg
+    }
+    else{
+        Write-Host -ForegroundColor "Yellow" "No Configurtion"
+    }
+    return $conf
+}
+```
+
+- Run and save
+- In VSCode terminal:
+
+```
+Import-Module '480-utils' -Force
+$conf=Get-480Config -config_path "./480.json"
+$conf
+pwd
+```
+
+Add this onto 480driver.ps1:
+```
+$conf = Get-480Config -config_path "/home/benji/Documents/GitHub/SEC-480-Advanced-Cybersecurity-and-Networking/480.json"
+480Connect -server $conf.vcenter_server
+```
+
+- Run and save
+- In VSCode Terminal:
+```
+./480driver.ps1
+```
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/c877db5d-001c-4ca1-a0a0-3d5382096492)
+
+- Add this to 480-utils.psm1:
+```
+function Select-VM([string] $folder){
+    $selected_vm=$null
+    try{
+        $vms = Get-VM -Location $folder
+        $index =1
+        foreach($vm in $vms){
+            Write-Host [$index] $vm.name
+            $index+=1
+        }
+        $pick_index = Read-Host "Which index number [x] do you wish to pick?"
+        $selected_vm = $vms[$pick_index -1]
+        Write-Host "Selected: " $selected_vm.name
+        return $selected_vm
+    }
+
+    catch{
+        Write-Host "Invalid Folder: $folder" -ForegroundColor "Red"
+    }
+}
+```
 
