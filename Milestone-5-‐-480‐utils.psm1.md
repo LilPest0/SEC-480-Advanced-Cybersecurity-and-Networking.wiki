@@ -228,7 +228,7 @@ Select-VM -folder "BASEVM"
 In VSCode Terminal:
 ```
 Import-Module '480-utils' -Force
-./480driver.ps1ImIm
+./480driver.ps1
 ```
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/a89fc01a-6082-4b10-aac4-6dce3c8ed884)
