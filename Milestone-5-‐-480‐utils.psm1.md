@@ -124,7 +124,7 @@ Import-Module '480-utils' -Force
 
 ### JSON
 
-c```
+```
 touch 480driver.ps1
 touch 480.json
 ```
