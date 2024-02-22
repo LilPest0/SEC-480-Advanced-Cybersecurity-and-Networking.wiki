@@ -198,7 +198,7 @@ function Select-VM([string] $folder){
             Write-Host [$index] $vm.name
             $index+=1
         }
-        $pick_index = Read-Host "Which index number [x] do you wish to pick?"
+        $pick_index = Read-Host "Select an index number for a VM"
         $selected_vm = $vms[$pick_index -1]
         Write-Host "Selected: " $selected_vm.name
         return $selected_vm
@@ -209,4 +209,27 @@ function Select-VM([string] $folder){
     }
 }
 ```
+
+- Run and save
+- In VSCode terminal:
+```
+Import-Module '480-utils' -Force
+select-vm -folder "BASEVM"
+```
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/ceabc217-220a-4476-9a85-770de68336e4)
+
+Add to 480driver.ps1:
+```
+Write-Host "Select VM"
+Select-VM -folder "BASEVM"
+```
+
+In VSCode Terminal:
+```
+Import-Module '480-utils' -Force
+./480driver.ps1ImIm
+```
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/a89fc01a-6082-4b10-aac4-6dce3c8ed884)
 
