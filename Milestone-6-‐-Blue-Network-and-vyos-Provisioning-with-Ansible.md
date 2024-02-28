@@ -43,6 +43,30 @@ Get-VirtualSwitch
 
 ## Deliverable 3.  Create a utility function within 480-utils.ps1 that will start a VM or VMs with by name. 
 
+```
+function VMStatus([string] $vmToCheck){
+    Get-VM -Name $vmToCheck
+}
+function VMStart([string] $vmToStart){
+    try{
+        Get-VM -Name $vmToStart
+        Start-VM -VM $vmToStart -Confirm
+    }
+    catch {
+        Write-Host "VM is turned on"
+    }
+}
+
+function VMStop([string] $vmToStop){
+    try{
+        Get-VM -Name $vmToStop
+        Stop-VM -VM $vmToStop -Confirm
+    }
+    catch {
+        Write-Host "VM is off"
+    }
+}
+```
 
 ## Deliverable 4.  Create a utility function called Set-Network within 480-utils.ps1 that sets a virtual machine network adapter to the network of your choice.  In your video, demonstrate this against the internal eth1 interface on fw-blue1. 
 
