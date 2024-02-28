@@ -5,6 +5,37 @@ Extend 480-utils.psm1 to
 
 Add a new function (e.g. called Get-IP) to get the IP, vm name and MAC address from the first interface of a named VM.
 
+On xubuntu-WAN, add these to the end of 480-utils and 480driver:
+- 480-utils:
+```
+# Milestone 6
+function Create_vSwitch([string] $vSwitchName, [string] $portGroupName){
+    try{
+        Write-Host $vSwitchName
+        Write-Host $portGroupName
+
+        New-VirtualSwitch -VMHost '192.168.7.19' -Name $vSwitchName
+        Get-VMHost '192.168.7.19' | Get-VirtualSwitch -name $vSwitchName | New-VirtualPortGroup -Name $portGroupName
+    }
+    catch{
+        Write-Host "Error creating vswitch and port group"
+        exit
+    }
+}
+```
+
+- 480driver:
+```
+# Milestone 6
+Write-Host "Create a new virtual switch and port group"
+$vSwitchName = Read-Host -Prompt "Enter the name of the virtual switch you wish to create"
+$portGroupName = Read-Host -Prompt "Enter the name of the port group you wish to create"
+Create_vSwitch -vSwitchName $vSwitchName -portGroupName $portGroupName
+Get-VirtualSwitch
+#Get-IP -vmName '480-fw' -vcenter_server 'vcenter.benji.local'
+#New-Network -networkName 'BLUE1-LAN' -esxi_host_name '192.168.7.19' -vcenter_server 'venter.benji.local'
+```
+
 # 6.2 blueX-fw and more utility functions
 
 ## Deliverable 2.  Use your cloning feature to create a new linked clone of your vyos base image called blue1-fw
