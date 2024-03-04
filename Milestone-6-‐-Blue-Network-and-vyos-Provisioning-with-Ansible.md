@@ -2,14 +2,14 @@
 
 Extend 480-utils.psm1 to 
 - Add a new function (e.g. called New-Network) that creates a Virtual Switch and Portgroup
-```
+
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/c4240b73-405d-4c99-b006-402c87ceae70)
-```
+
 
 Add a new function (e.g. called Get-IP) to get the IP, vm name and MAC address from the first interface of a named VM.
-```
+
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/95775dc4-dce7-44b0-b6ff-fa88fec6516f)
-```
+
 
 
 
