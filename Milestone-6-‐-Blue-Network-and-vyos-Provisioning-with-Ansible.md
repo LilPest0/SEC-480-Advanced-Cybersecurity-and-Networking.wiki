@@ -84,10 +84,19 @@ Get-VM
 ```
 
 ## Deliverable 4.  Create a utility function called Set-Network within 480-utils.ps1 that sets a virtual machine network adapter to the network of your choice.  In your video, demonstrate this against the internal eth1 interface on fw-blue1. 
+```
+function Set-VMNetwork([string] $vmName, [string] $networkName, [string] $esxi, [string] $vcenter){
+    $vm = Get-VM -Name $vmName
+    Get-NetworkAdapter -vm $vm | Set-NetworkAdapter -NetworkName $networkName
+}
+```
+
 
 
 # 6.3 Ansible Ping
 ## Deliverable 5.  Install ansible and show your first ansible ping.
+
+
 
 
 # 6.4 Vyos Configurations
