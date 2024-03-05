@@ -16,6 +16,27 @@ Add a new function (e.g. called Get-IP) to get the IP, vm name and MAC address f
 - 480-utils:
 ```
 
+# Milestone 6
+function Get-IP([string] $vCenterServer, [string] $vmName){
+    $vm = Get-VM -Name $vmName
+    Get-VM -Name $vm | Select-Object Name, @{N="IP Address";E={@($_.Guest.IPAddress[0])}}
+    Get-NetworkAdapter -Server $vCenterServer -VM $vm.Name | Format-Table -AutoSize
+}
+
+function New-Network ([string] $networkName, [string] $esxi_host_name, [string] $vcenter_server) {
+    if(!$networkName) {
+        Write-Host -ForegroundColor Red "Enter network name"
+        Break
+    }
+    get-config("480.json")
+    connect($vcenter_server)
+    if(!$esxi_host_name){
+        New-VirtualSwitch -Name $networkName -VMHost $global:config.vm_host
+    } elseif($esxi_host_name) {
+        New-VirtualSwitch -Name $networkName -VMHost $esxi_host_name
+    }
+    New-VirtualPortGroup -Name $networkName -VirtualSwitch $networkName
+}
 ```
 
 # 6.2 blueX-fw and more utility functions
