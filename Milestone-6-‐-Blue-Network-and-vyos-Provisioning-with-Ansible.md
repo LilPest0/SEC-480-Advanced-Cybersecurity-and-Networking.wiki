@@ -1,34 +1,21 @@
 # 6.1 BlueX Networking
 
+480driver.ps1 should now look like this:
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/3219cb23-8c54-475e-997a-74cabdd10da8)
+
 Extend 480-utils.psm1 to 
 - Add a new function (e.g. called New-Network) that creates a Virtual Switch and Portgroup
 
-![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/c4240b73-405d-4c99-b006-402c87ceae70)
-
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/87a0c6f0-9e37-4969-bace-a103099493ec)
 
 Add a new function (e.g. called Get-IP) to get the IP, vm name and MAC address from the first interface of a named VM.
 
-![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/95775dc4-dce7-44b0-b6ff-fa88fec6516f)
-
-
-
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/76c725b9-03ef-4164-bc1c-aa597ad888bb)
 
 - 480-utils:
 ```
-# Milestone 6
-function Create_vSwitch([string] $vSwitchName, [string] $portGroupName){
-    try{
-        Write-Host $vSwitchName
-        Write-Host $portGroupName
 
-        New-VirtualSwitch -VMHost '192.168.7.19' -Name $vSwitchName
-        Get-VMHost '192.168.7.19' | Get-VirtualSwitch -name $vSwitchName | New-VirtualPortGroup -Name $portGroupName
-    }
-    catch{
-        Write-Host "Error creating vswitch and port group"
-        exit
-    }
-}
 ```
 
 # 6.2 blueX-fw and more utility functions
