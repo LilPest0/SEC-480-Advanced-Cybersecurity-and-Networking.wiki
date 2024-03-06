@@ -3,7 +3,7 @@
 ## Deliverable 1
 480driver.ps1 should now look like this:
 
-![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/3219cb23-8c54-475e-997a-74cabdd10da8)
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/ef00f762-7528-4949-a88f-13ea1e72819a)
 
 Extend 480-utils.psm1 to 
 - Add a new function (e.g. called New-Network) that creates a Virtual Switch and Portgroup
@@ -50,9 +50,7 @@ function New-Network ([string] $networkName, [string] $esxi_host_name, [string] 
 
 - Add to 480driver.ps1:
 ```
-New-LinkedClone -config_path "./480.son" -sourceVM "vyos-base" -destVM "fw-blue1" -destNetwork "480-WAN"
-Set-Network -vmName "fw-blue1" -networkName "BLUE1-LAN" -esxi_host_name $conf.exsi_host_name -vcenter_server $conf.vcenter_server
-Start-VMs -name "fw-blue1"
+
 ```
 
 - Add to 480utils.ps1:
