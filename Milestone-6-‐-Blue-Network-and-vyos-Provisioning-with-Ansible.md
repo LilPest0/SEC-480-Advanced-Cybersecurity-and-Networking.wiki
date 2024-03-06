@@ -1,5 +1,6 @@
 # 6.1 BlueX Networking
 
+## Deliverable 1
 480driver.ps1 should now look like this:
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/3219cb23-8c54-475e-997a-74cabdd10da8)
@@ -44,55 +45,17 @@ function New-Network ([string] $networkName, [string] $esxi_host_name, [string] 
 
 # 6.2 blueX-fw and more utility functions
 
-## Deliverable 2.  Use your cloning feature to create a new linked clone of your vyos base image called blue1-fw
 
-- Add this to 480driver:
+## Deliverables 2, 3 & 4
+
+- Add to 480driver.ps1:
+```
+New-LinkedClone -config_path "./480.son" -sourceVM "vyos-base" -destVM "fw-blue1" -destNetwork "480-WAN"
+Set-Network -vmName "fw-blue1" -networkName "BLUE1-LAN" -esxi_host_name $conf.exsi_host_name -vcenter_server $conf.vcenter_server
+Start-VMs -name "fw-blue1"
 ```
 
-```
-
-## Deliverable 3.  Create a utility function within 480-utils.ps1 that will start a VM or VMs with by name. 
-
-- Add this to 480-utils:
-
-```
-function VMStatus([string] $vmToCheck){
-    Get-VM -Name $vmToCheck
-}
-function VMStart([string] $vmToStart){
-    try{
-        Get-VM -Name $vmToStart
-        Start-VM -VM $vmToStart -Confirm
-    }
-    catch {
-        Write-Host "VM is turned on"
-    }
-}
-function VMStop([string] $vmToStop){
-    try{
-        Get-VM -Name $vmToStop
-        Stop-VM -VM $vmToStop -Confirm
-    }
-    catch {
-        Write-Host "VM is off"
-    }
-}
-```
-
-- Add to 480driver:
-
-```
-$vmToCheck = Read-Host -Prompt "VM to check status of:"
-VMStatus -vmToCheck $vmToCheck
-$vmToStart = Read-Host -Prompt "VM to start:"
-VMStart -vmToStart $vmToStart
-Get-VM
-$vmToStop = Read-Host -Prompt "VM to stop:"
-VMStop -vmToStop $vmToStop
-Get-VM
-```
-
-## Deliverable 4.  Create a utility function called Set-Network within 480-utils.ps1 that sets a virtual machine network adapter to the network of your choice.  In your video, demonstrate this against the internal eth1 interface on fw-blue1. 
+- Add to 480utils.ps1:
 ```
 
 ```
