@@ -118,12 +118,43 @@ function Set-VMNetwork([string] $vmName, [string] $networkName, [string] $esxi_h
 
 - Add to 480driver.ps1:
 ```
+# Deliverable 3
+# Status checker, starter and stopper
+$vmToCheck = Read-Host -Prompt "VM to obtain status of: "
+VMStatus -vmToCheck $vmToCheck
 
+$vmToStart = Read-Host -Prompt "Select VM to start: "
+VMStart -vmToStart $vmToStart
+Get-VM
+
+$vmToStop = Read-Host -Prompt "Select VM to stop:"
+VMStop -vmToStop $vmToStop
+Get-VM
 ```
 
 - Add to 480utils.ps1:
 ```
-
+function VMStatus([string] $vmToCheck){
+    Get-VM -Name $vmToCheck
+}
+function VMStart([string] $vmToStart){
+    try{
+        Get-VM -Name $vmToStart
+        Start-VM -VM $vmToStart -Confirm
+    }
+    catch {
+        Write-Host "VM is turned on"
+    }
+}
+function VMStop([string] $vmToStop){
+    try{
+        Get-VM -Name $vmToStop
+        Stop-VM -VM $vmToStop -Confirm
+    }
+    catch {
+        Write-Host "VM is turned off"
+    }
+}
 ```
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/15c099c6-b6f5-4b2a-8206-703a5a6781ef)
