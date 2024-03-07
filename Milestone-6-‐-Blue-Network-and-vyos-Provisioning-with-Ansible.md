@@ -163,12 +163,17 @@ function VMStop([string] $vmToStop){
 
 - Add to 480driver.ps1:
 ```
-
+# Deliverable 4
+# Network adapter setter
+Set-Network -vmName blue1-fw -networkName 'BLUE1-LAN' -esxi_host_name $conf.esxi_host_name -vcenter_server $conf.vcenter_server
+Get-VM
 ```
 
 - Add to 480utils.ps1:
 ```
-
+function Set-Network([string] $vmName, [string] $networkName, [string] $esxi_host_name, [string] $vcenter_server){
+    Get-NetworkAdapter -vm $vmName | Set-NetworkAdapter -NetworkName $networkName
+}
 ```
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/6be7165e-8ad8-43db-8c02-5ebe46038b56)
