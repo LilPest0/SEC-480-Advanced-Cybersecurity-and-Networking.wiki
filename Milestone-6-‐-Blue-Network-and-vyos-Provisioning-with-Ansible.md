@@ -46,7 +46,36 @@ function New-Network ([string] $networkName, [string] $esxi_host_name, [string] 
 # 6.2 blueX-fw and more utility functions
 
 
-## Deliverables 2, 3 & 4
+## Deliverable 2
+
+- Add to 480driver.ps1:
+```
+
+```
+
+- Add to 480utils.ps1:
+```
+
+```
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/f64db603-4324-41ea-b4c3-b59ad4478496)
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/9be17ef1-162e-411f-b89e-5e770d227678)
+
+
+## Deliverable 3
+
+- Add to 480driver.ps1:
+```
+
+```
+
+- Add to 480utils.ps1:
+```
+
+```
+
+## Deliverable 4
 
 - Add to 480driver.ps1:
 ```
