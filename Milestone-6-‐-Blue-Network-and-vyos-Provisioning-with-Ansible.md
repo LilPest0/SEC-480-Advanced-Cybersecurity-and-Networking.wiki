@@ -37,11 +37,41 @@ function New-Network ([string] $networkName, [string] $esxi_host_name, [string] 
     }
     New-VirtualPortGroup -Name $networkName -VirtualSwitch $networkName
 }
+
+function Create-VirtualSwitch([string] $vSwitchName, [string] $portGroupName){
+    try{
+        Write-Host $vSwitchName
+        Write-Host $portGroupName
+
+        New-VirtualSwitch -VMHost '192.168.7.19' -Name $vSwitchName
+        Get-VMHost '192.168.7.19' | Get-VirtualSwitch -name $vSwitchName | New-VirtualPortGroup -Name $portGroupName
+    }
+    catch{
+        Write-Host "Error"
+        exit
+    }
+}
 ```
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/f1aa2a59-7372-43db-8c91-420aa754b715)
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/4b766109-94bf-42ae-b759-395c2549b2bb)
+
+480driver.ps1:
+```
+Import-Module '480-utils' -Force
+480Banner
+$conf = Get-480Config -config_path "/home/benji/Documents/GitHub/SEC-480-Advanced-Cybersecurity-and-Networking/480.json"
+480Connect -server $conf.vcenter_server
+#Write-Host "Select VM"
+#Select-VM -folder "BASEVM"
+
+# Deliverable 1
+#Get-IP -vmName "480-FW" -vcenter_server "vcenter.benji.local"
+#New-Network -networkName 'BLUE1-LAN' -esxi_host_name '192.168.7.19' -vcenter_server 'vcenter.benji.local'
+#Create-VirtualSwitch -vSwitchName 'blueVSwitch' -portGroupName '480-WAN-PortGroup'
+#Get-VirtualSwitch
+```
 
 # 6.2 blueX-fw and more utility functions
 
@@ -50,12 +80,33 @@ function New-Network ([string] $networkName, [string] $esxi_host_name, [string] 
 
 - Add to 480driver.ps1:
 ```
+# Deliverable 2
+# Do linkedCloner first, then Set-VMNetwork
 
+#linkedCloner -originalVM '480-FW-2'-snapshotOG 'Base' -newVM 'blue1-fw'
+#Set-VMNetwork -vmName 'blue1-fw' -networkName '480-WAN-PortGroup' -esxi_host_name $conf.esxi_host_name -vcenter_server $conf.vcenter_server
+#Get-VM
 ```
 
 - Add to 480utils.ps1:
 ```
+function linkedCloner([string] $originalVM, [string] $snapshotOG, [string] $newVM){
+    Write-Host $originalVM # = Select-VM -folder "BASEVM"
+    Write-Host $snapshotOG
+    Write-Host $newVM # = Read-Host "Enter new vm name"
+    
+    $vm = Get-VM -Name $originalVM
+    $snapshot = Get-Snapshot -VM $vm -Name $snapshotOG
+    $vmhost = Get-VMHost -Name "192.168.7.19"
+    $ds = Get-DataStore -Name "datastore1"
+    $linkedClone = $newVM
+    $linkedVM = New-VM -LinkedClone -Name $linkedClone -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds
+}
 
+function Set-VMNetwork([string] $vmName, [string] $networkName, [string] $esxi_host_name, [string] $vcenter_server){
+    $vm = Get-VM -Name $vmName
+    Get-NetworkAdapter -vm $vm | Set-NetworkAdapter -NetworkName $networkName
+}
 ```
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/f64db603-4324-41ea-b4c3-b59ad4478496)
