@@ -126,6 +126,8 @@ function Set-VMNetwork([string] $vmName, [string] $networkName, [string] $esxi_h
 
 ```
 
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/15c099c6-b6f5-4b2a-8206-703a5a6781ef)
+
 ## Deliverable 4
 
 - Add to 480driver.ps1:
