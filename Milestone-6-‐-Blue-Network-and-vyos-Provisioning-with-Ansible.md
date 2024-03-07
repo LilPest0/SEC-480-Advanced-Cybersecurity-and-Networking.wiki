@@ -171,6 +171,10 @@ function VMStop([string] $vmToStop){
 
 ```
 
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/6be7165e-8ad8-43db-8c02-5ebe46038b56)
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/42643c38-cbd7-4882-a734-80c61861a1e5)
+
 # 6.3 Ansible Ping
 ## Deliverable 5.  Install ansible and show your first ansible ping.
 
