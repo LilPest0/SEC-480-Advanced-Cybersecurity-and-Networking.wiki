@@ -183,6 +183,14 @@ function Set-Network([string] $vmName, [string] $networkName, [string] $esxi_hos
 # 6.3 Ansible Ping
 ## Deliverable 5.  Install ansible and show your first ansible ping.
 
+Install dependencies if you haven't already
+```
+sudo apt install sshpass python3-paramiko git
+sudo apt-add-repository ppa:ansible/ansible
+sudo apt update
+sudo apt install ansible
+ansible --version
+```
 
 # 6.4 Vyos Configurations
 ## Deliverable 6.  Replicate the deployment of the vyos base configuration from the 
