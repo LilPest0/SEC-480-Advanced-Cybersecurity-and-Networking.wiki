@@ -190,18 +190,41 @@ sudo apt-add-repository ppa:ansible/ansible
 sudo apt update
 sudo apt install ansible
 ansible --version
+
+cat >> ~/.ansible.cfg << EOF                                                               
+[defaults]
+host_key_checking = false
+EOF
+```
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/3aeaff6d-40a2-4420-90fb-b9d173a45ec0)
+
+- Take a base snapshot of blue1-fw
+- Power it on
+
+In VSCode on xubuntu-wan, create the directory ansible/inventories
+- Make fw-blue1-vars.txt:
+```
+[vyos]
+10.0.17.102 hostname=fw-blue1 mac=00:50:56:bd:31:ba wan_ip=10.0.17.200 lan_ip=10.0.5.2 lan=10.0.5.0/24 name_server=10.0.17.4 gateway=10.0.17.2
+
+[vyos:vars]
+ansible_python_interpreter=/usr/bin/python3
+```
+
+```
+cd ansible
+ansible vyos -m ping -i inventories/fw-blue1-vars.txt --user vyos --ask-pass
 ```
 
 # 6.4 Vyos Configurations
-## Deliverable 6.  Replicate the deployment of the vyos base configuration from the 
+## Deliverable 6. 
 
 Your demo should show
+
 - The results of getIP before you run the the vyos ansible playbook
 - The successful run of the vyos ansible playbook
 - The results of getIP after you run the ansible playbook.
-
-
-## Deliverable 7.  Provide a video overview of the github documentation, source code and reflections authored in support of this milestone.
 
 
 
