@@ -206,7 +206,7 @@ In VSCode on xubuntu-wan, create the directory ansible/inventories
 - Make fw-blue1-vars.txt:
 ```
 [vyos]
-10.0.17.102 hostname=fw-blue1 mac=00:50:56:bd:31:ba wan_ip=10.0.17.200 lan_ip=10.0.5.2 lan=10.0.5.0/24 name_server=10.0.17.4 gateway=10.0.17.2
+10.0.17.102 hostname=fw-blue1 mac=00:50:56:84:ad:77 wan_ip=10.0.17.200 lan_ip=10.0.5.2 lan=10.0.5.0/24 name_server=10.0.17.4 gateway=10.0.17.2
 
 [vyos:vars]
 ansible_python_interpreter=/usr/bin/python3
@@ -215,6 +215,46 @@ ansible_python_interpreter=/usr/bin/python3
 ```
 cd ansible
 ansible vyos -m ping -i inventories/fw-blue1-vars.txt --user vyos --ask-pass
+```
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/adc0da9c-7318-4667-bd46-d06e399e317d)
+
+SSH into blue1-fw and:
+```
+show configuration
+```
+- Copy this and edit out the addresses to make a jinja template. Save it as `config.boot.j2`
+
+Write the ansible playbook:
+```
+- name: vyos network config
+  hosts: vyos
+  vars_prompt:
+  - name: password
+    prompt: enter your new vyos password
+    private: true
+  tasks:
+    - name: set the password hash fact
+      set_fact:
+        password_hash: "{{ password | password_hash('sha512') }}"
+    - name: load vyos config from template
+      become: yes
+      template:
+        src: config.boot.j2
+        dest: /config/config.boot
+        mode: "0775"
+        owner: root
+        group: vyattacfg
+    - name: bounce and end
+      become: yes
+      shell: nohup bash -c "/usr/bin/sleep 5 && /usr/sbin/shutdown -r now" &
+      ignore_errors: yes
+```
+
+Go back into the terminal on xubuntu-wan
+```
+cd ansible
+ansible-playbook -i inventories/fw-blue1-vars.txt --user vyos --ask-pass vyos-config.yml
 ```
 
 # 6.4 Vyos Configurations
