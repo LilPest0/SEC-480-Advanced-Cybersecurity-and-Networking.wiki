@@ -257,14 +257,16 @@ cd ansible
 ansible-playbook -i inventories/fw-blue1-vars.txt --user vyos --ask-pass vyos-config.yml
 ```
 
-# 6.4 Vyos Configurations
-## Deliverable 6. 
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/aedfdc39-d026-4188-9f5d-cab21b276349)
 
-Your demo should show
+## Deliverable 6. (Demo)
+
+Your demo should show:
 
 - The results of getIP before you run the the vyos ansible playbook
 - The successful run of the vyos ansible playbook
 - The results of getIP after you run the ansible playbook.
+
 
 
 
