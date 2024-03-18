@@ -3,7 +3,7 @@
 SSH into the ESXI to download Rocky
 ```
 ssh root@192.168.7.19
-cd vmfs/volumes/datastore1/isos
+cd vmfs/volumes/datastore2/isos
 wget http://192.168.3.120:8000/Rocky-9.1-x86_64-minimal.iso
 ```
 
