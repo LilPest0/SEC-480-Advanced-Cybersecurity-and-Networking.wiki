@@ -86,3 +86,62 @@ Cloning vms:
 - Add the new vms to the blue folder
 
 Get-IP:
+
+- In 480driver.ps1:
+```
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/b8ca2124-fb7d-4fcd-b7f7-427566d22d99)
+
+```
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/06fe5a9d-c2c6-4fc7-bbd0-7418849468cb)
+
+## Milestone 7.3 - Create an ansible playbook to do the following on your 3 Rocky servers
+- add a public key for the deployer user
+- create a sudoers drop-in file for no password elevation to root by deployer
+- change the hostname
+- change the dhcp ip address to static (10.0.5.10,11,12)
+
+Create rocky-playbook.yml:
+
+Create linux.yaml:
+
+On xubuntu-wan:
+```
+mkdir –p $HOME/.ssh
+chmod 0700 $HOME/.ssh
+ssh-keygen
+cat id_rsa.pub
+```
+
+### Demo:
+```
+Get-IP
+ansible-playbook -i inventories/linux.yaml --ask-pass rocky-playbook.yml -K
+Get-IP
+```
+
+## 7.4 Post Provisioning Ubuntu 1-2 with Ansible
+Using 480-utils, create 2 linked Ubuntu servers on the Blue LAN
+
+Then, similar to what you did for Rocky, create an ansible playbook to
+
+- add a public key for the deployer user
+- create a sudoers drop-in file for no password elevation to root by deployer
+- change the hostname
+- change the dhcp ip address to static (10.0.5.13,14) (netplan templating)
+
+Make ubuntu1 & 2
+
+Create netplan.j2
+
+Create ubuntu-playbook.yml
+
+Create ubuntu.yaml
+
+### Demo:
+```
+Get-IP
+ansible-playbook -i inventories/linux.yaml --ask-pass ubuntu-playbook.yml -K
+Get-IP
+```
+
