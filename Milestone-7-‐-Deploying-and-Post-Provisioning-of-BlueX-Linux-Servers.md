@@ -75,8 +75,14 @@ show service
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/93e0c958-a926-4a33-8c27-680680c06fe7)
 
 Using your version of 480-utils, create 3 rocky linked clones that land on the BLUE network, picking up a DHCP address.
-- Make a blue folder for the blue vms, and put fw-blue, rocky-1,2&3 in there
+- Make a blue folder for the blue vms, and put fw-blue in there
 
 Cloning vms:
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/1348b0a5-aecc-47a9-ac79-2bfec9b030a8)
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/3988ede3-44a0-4e79-a03d-ca82089c397d)
+
+- Add the new vms to the blue folder
 
 Get-IP:
