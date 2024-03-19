@@ -1,10 +1,9 @@
 ## 7.1 Create a Rocky 9.1 Base VM
 
-SSH into the ESXI to download Rocky
+On xubuntu-wan:
 ```
-ssh root@192.168.7.19
-cd vmfs/volumes/datastore2/isos
-wget http://192.168.3.120:8000/Rocky-9.1-x86_64-minimal.iso
+wget https://download.rockylinux.org/pub/rocky/9/isos/x86_64/Rocky-9.3-x86_64-minimal.iso
+scp Rocky-9.3-x86_64-minimal.iso root@192.168.7.19:/vmfs/volumes/datastore2/isos
 ```
 
 Create Rocky VM:
@@ -14,8 +13,11 @@ Create Rocky VM:
  - Network adapter 1: 480WAN
  - CD/DVD Drive: select Rocky ISO
 
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/ab6e7d94-4394-4513-8260-f9eaa0918785)
 
-- Launch VM
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/780c99ec-2101-4269-af00-fcc120c1adc6)
+
+- Launch VM and go through wizard
 
 ```
 sudo -i
