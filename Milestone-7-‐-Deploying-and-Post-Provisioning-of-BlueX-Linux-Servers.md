@@ -21,13 +21,17 @@ Create Rocky VM:
 
 ```
 sudo -i
+sudo dnf install wget
 wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/rhel-sealer.sh
 ls
 cat rhel-sealer.sh
+sudo chmod +x rhel-sealer.sh
 ./rhel-sealer.sh
 ```
 
 - Power down and take Base snapshot of Rocky
+
+`NOTE TO FUTURE BENJI: TAKE SNAPSHOT OF ROCKY`
 
 ## 7.2 DHCP Services on fw-blue1 and a static (or dynamic) route on 480-fw
 
