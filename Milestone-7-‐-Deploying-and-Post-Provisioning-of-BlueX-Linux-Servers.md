@@ -64,11 +64,15 @@ In vscode on xubuntu-wan:
 ansible-playbook -i inventories/fw-blue1-vars.yaml --ask-pass vyos-blue.yml
 ```
 
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/bef2ca06-c3c3-4b1b-876a-c2ac454d182d)
+
 FW-blue1:
 ```
 conf
 show service
 ```
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/93e0c958-a926-4a33-8c27-680680c06fe7)
 
 Using your version of 480-utils, create 3 rocky linked clones that land on the BLUE network, picking up a DHCP address.
 - Make a blue folder for the blue vms, and put fw-blue, rocky-1,2&3 in there
