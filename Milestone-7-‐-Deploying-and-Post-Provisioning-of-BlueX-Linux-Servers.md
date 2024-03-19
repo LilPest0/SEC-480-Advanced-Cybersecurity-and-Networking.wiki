@@ -31,8 +31,6 @@ sudo chmod +x rhel-sealer.sh
 
 - Power down and take Base snapshot of Rocky
 
-`NOTE TO FUTURE BENJI: TAKE SNAPSHOT OF ROCKY`
-
 ## 7.2 DHCP Services on fw-blue1 and a static (or dynamic) route on 480-fw
 
 On 480-FW:
@@ -44,13 +42,22 @@ commit
 save
 ```
 
-On xubuntu-wan in vscode, make vyos-config.yml and fw-blue1-vars.yml files
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/4ee9d43a-98ff-499e-a786-8b4d84b2f2bf)
 
-On fw-blue1
+
+On fw-blue
 ```
 conf
 show service
 ```
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/dd136480-d7a0-4ad4-8cfb-9ca5143309a6)
+
+On xubuntu-wan in vscode, make vyos-blue.yml and fw-blue1-vars.yaml files
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/d7b93139-8a2b-4826-9a00-29d0def85d1c)
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/f27dd8a4-fef6-4776-b5dc-57dd43ab3584)
 
 In vscode on xubuntu-wan:
 ```
