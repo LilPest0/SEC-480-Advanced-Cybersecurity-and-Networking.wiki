@@ -102,8 +102,112 @@ Get-IP:
 - change the dhcp ip address to static (10.0.5.10,11,12)
 
 Create rocky-playbook.yml:
+```
+- name: rocky config
+  hosts: Rocky
+  tasks:
+  - name: Create SSH directory
+    file:
+      path: "/home/{{ ansible_user }}/.ssh"
+      state: directory
+      mode: 0700
+  - name: Create authorized_keys file to store keys
+    file:
+      path: "/home/{{ ansible_user }}/.ssh/authorized_keys"
+      state: touch
+      mode: 0644
+  - name: Add public key to authorized_keys
+    blockinfile:
+      dest: "/home/{{ ansible_user }}/.ssh/authorized_keys"
+      block: "{{ public_key }}"
+
+  - name: Create sudo users file
+    file:
+      path: /etc/sudoers.d/480
+      state: touch
+      mode: 0440
+    become: yes
+
+  - name: Add entry to /etc/sudoers.d/480
+    blockinfile:
+      dest: /etc/sudoers.d/480
+      block: "{{ ansible_user }} ALL=(ALL) NOPASSWD: ALL"
+    become: yes
+
+  - name: Set hostname
+    hostname:
+      name: "{{ hostname }}"
+    become: yes
+  
+  - name: Add localhost to hosts file
+    lineinfile:
+      path: /etc/hosts
+      line: '127.0.1.1 {{ hostname }}'
+    become: yes
+
+  - name: Run nmcli
+    nmcli:
+      conn_name: "{{device}}"
+      ip4: "{{lan_ip}}/24"
+      gw4: "{{gateway}}"
+      state: present
+      type: ethernet
+      dns4:
+        - "{{name_server}}"
+        - "{{gateway}}"
+      method4: manual
+    become: yes
+
+  - name: Restart machine
+    shell: "sleep 5 && shutdown -r"
+    become: yes
+    async: 1
+    poll: 0
+```
+
+```
+nmcli connection modify ens192 ipv4.address 10.0.5.10/24 ipv4.gateway 10.0.5.2 ipv4.dns '10.0.5.5 10.0.5.2' ipv4.method manual
+```
 
 Create linux.yaml:
+```
+linux:
+  hosts:
+  children:
+    rocky:
+      hosts:
+        10.0.5.79:
+          hostname: rocky-1
+          lan_ip: 10.0.5.10
+        10.0.5.80:
+          hostname: rocky-2
+          lan_ip: 10.0.5.11
+        10.0.5.81:
+          hostname: rocky-3
+          lan_ip: 10.0.5.12
+      vars:
+        device: ens192
+
+    ubuntu:
+      hosts:
+        10.0.5.82:
+          hostname: ubuntu-1
+          lan_ip: 10.0.5.30
+        10.0.5.83:
+          hostname: ubuntu-2
+          lan_ip: 10.0.5.31
+      vars:
+        device: ens192
+
+  vars:
+    public_key: "ssh-rsa insertpublickeyhere benji@xubuntu-wan"
+    ansible_user: rangeuser
+    prefix: 24
+    gateway: 10.0.5.2
+    name_server: 10.0.5.5
+    domain: blue1.local
+    
+```
 
 On xubuntu-wan:
 ```
@@ -153,46 +257,46 @@ Create ubuntu-playbook.yml
 - name: ubuntu config
   hosts: ubuntu
   tasks:
-  - name: Create the .ssh directory if it is not there
+  - name: Create SSH directory
     file:
       path: "/home/{{ ansible_user }}/.ssh"
       state: directory
       mode: 0700
-  - name: Create authorized_keys file
+  - name: Create authorized_keys file to store public key
     file:
       path: "/home/{{ ansible_user }}/.ssh/authorized_keys"
       state: touch
       mode: 0644
-  - name: Copy over key block and append to authorized_keys
+  - name: Add public key to authorized_keys
     blockinfile:
       dest: "/home/{{ ansible_user }}/.ssh/authorized_keys"
       block: "{{ public_key }}"
 
-  - name: Create sudoers drop in file for 480
+  - name: Create sudo users file
     file:
       path: /etc/sudoers.d/480
       state: touch
       mode: 0440
     become: yes
 
-  - name: Create a drop in entry in /etc/sudoers.d/480
+  - name: Add entry to /etc/sudoers.d/480
     blockinfile:
       dest: /etc/sudoers.d/480
       block: "{{ ansible_user }} ALL=(ALL) NOPASSWD: ALL"
     become: yes
 
-  - name: Set the hostname
+  - name: Set hostname
     hostname:
       name: "{{ hostname }}"
     become: yes
   
-  - name: Add host to hosts file
+  - name: Add localhost to hosts file
     lineinfile:
       path: /etc/hosts
       line: '127.0.1.1 {{ hostname }}'
     become: yes
 
-  - name: run netplan
+  - name: Run netplan
     template:
       src: netplan.j2
       dest: /etc/netplan/00-installer-config.yaml
@@ -201,7 +305,7 @@ Create ubuntu-playbook.yml
       group: root
     become: yes
 
-  - name: bounce the box
+  - name: Restart machine
     shell: "sleep 5 && shutdown -r"
     become: yes
     async: 1
