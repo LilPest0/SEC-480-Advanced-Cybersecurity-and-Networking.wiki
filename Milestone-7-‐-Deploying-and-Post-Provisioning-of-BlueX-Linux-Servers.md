@@ -133,10 +133,108 @@ Then, similar to what you did for Rocky, create an ansible playbook to
 Make ubuntu1 & 2
 
 Create netplan.j2
+```
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    {{ device }}:
+      dhcp4: no
+      addresses:
+        - {{ lan_ip }}/{{ prefix }}
+      gateway4: {{ gateway }}
+      nameservers:
+        search: [{{ domain }}]
+        addresses: [{{ name_server}}]
+```
 
 Create ubuntu-playbook.yml
+```
+- name: ubuntu config
+  hosts: ubuntu
+  tasks:
+  - name: Create the .ssh directory if it is not there
+    file:
+      path: "/home/{{ ansible_user }}/.ssh"
+      state: directory
+      mode: 0700
+  - name: Create authorized_keys file
+    file:
+      path: "/home/{{ ansible_user }}/.ssh/authorized_keys"
+      state: touch
+      mode: 0644
+  - name: Copy over key block and append to authorized_keys
+    blockinfile:
+      dest: "/home/{{ ansible_user }}/.ssh/authorized_keys"
+      block: "{{ public_key }}"
+
+  - name: Create sudoers drop in file for 480
+    file:
+      path: /etc/sudoers.d/480
+      state: touch
+      mode: 0440
+    become: yes
+
+  - name: Create a drop in entry in /etc/sudoers.d/480
+    blockinfile:
+      dest: /etc/sudoers.d/480
+      block: "{{ ansible_user }} ALL=(ALL) NOPASSWD: ALL"
+    become: yes
+
+  - name: Set the hostname
+    hostname:
+      name: "{{ hostname }}"
+    become: yes
+  
+  - name: Add host to hosts file
+    lineinfile:
+      path: /etc/hosts
+      line: '127.0.1.1 {{ hostname }}'
+    become: yes
+
+  - name: run netplan
+    template:
+      src: netplan.j2
+      dest: /etc/netplan/00-installer-config.yaml
+      mode: 0644
+      owner: root
+      group: root
+    become: yes
+
+  - name: bounce the box
+    shell: "sleep 5 && shutdown -r"
+    become: yes
+    async: 1
+    poll: 0
+```
 
 Create ubuntu.yaml
+```
+linux:
+  hosts:
+  children:
+    ubuntu:
+      hosts:
+        10.0.5.84:
+          hostname: ubuntu-1
+          lan_ip: 10.0.5.30
+        10.0.5.85:
+          hostname: ubuntu-2
+          lan_ip: 10.0.5.31
+        10.0.5.86:
+          hostname: ubuntu
+          lan_ip: 10.0.5.29
+      vars:
+        device: ens160
+
+  vars:
+    public_key: "ssh-rsa insertpublickeyhere benji@xubuntu-wan"
+    ansible_user: rangeuser
+    prefix: 24
+    gateway: 10.0.5.2
+    name_server: 10.0.5.5
+    domain: blue1.local
+```
 
 ### Demo:
 ```
