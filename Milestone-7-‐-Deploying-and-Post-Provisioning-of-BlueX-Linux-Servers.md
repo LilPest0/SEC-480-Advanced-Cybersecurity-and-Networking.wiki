@@ -224,6 +224,10 @@ ansible-playbook -i inventories/linux.yaml --ask-pass rocky-playbook.yml -K
 Get-IP
 ```
 
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/17396442-8f41-445b-9419-e2572e392bc5)
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/e1ec5c53-bdfe-41ae-a793-9a3e6547680d)
+
 ## 7.4 Post Provisioning Ubuntu 1-2 with Ansible
 Using 480-utils, create 2 linked Ubuntu servers on the Blue LAN
 
