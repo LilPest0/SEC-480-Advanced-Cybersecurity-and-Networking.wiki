@@ -104,7 +104,7 @@ Get-IP:
 Create rocky-playbook.yml:
 ```
 - name: rocky config
-  hosts: Rocky
+  hosts: rocky
   tasks:
   - name: Create SSH directory
     file:
@@ -138,7 +138,7 @@ Create rocky-playbook.yml:
     hostname:
       name: "{{ hostname }}"
     become: yes
-  
+ 
   - name: Add localhost to hosts file
     lineinfile:
       path: /etc/hosts
@@ -186,7 +186,7 @@ linux:
           hostname: rocky-3
           lan_ip: 10.0.5.12
       vars:
-        device: ens192
+        device: ens34
 
     ubuntu:
       hosts:
@@ -200,13 +200,12 @@ linux:
         device: ens192
 
   vars:
-    public_key: "ssh-rsa insertpublickeyhere benji@xubuntu-wan"
-    ansible_user: rangeuser
+    public_key: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC9VNCcl6AYNkN8en/zrtxB1rOywNoUNbgsvAOQXQPAhcAaP/07WNARPu8pGbtqF1cr+jH8EBqGJG2IA0UrtpvbRmjOjDOsLAMQWSGfrHw0++LHc4fiO4j8rzlqeJa71VHxcIpxAB9PnFiOSN8NOGxb5dYZrPiaTBIKVNjZvLWql8dfWzk09WAl1oRySHSl24T7PB0oN7eOcIF9mAb8OUoabyTh6PR6PHO8vqejiLjM65tJYvUAbe4JtUvSt/J+gKogpfqPV1Kde7wHAOykawQGzhlDo1dhrIi7CIvSW4OrMAxIViysQ8yKESMOXcSdyAudNuAlxhe7/SB8Tni7vEYeBGyFeUonCZhMLPK9OQ5yOIL5rzRJwxR4VH/l5kfPJtFrcwq7zSCIU7Is4UwSdrukbSqx76RDzQgTE+5IHw9KdKnZZerMFec38PCvez5g+2U+UifaGR3sbESFlF+rrbbbukT+L3yx27T3ucf0DM0d6IBMkaEu/w5jkygZIL1L20s= benji@xubuntu-wan"
+    ansible_user: benji-adm
     prefix: 24
     gateway: 10.0.5.2
     name_server: 10.0.5.5
     domain: blue1.local
-    
 ```
 
 On xubuntu-wan:
@@ -258,15 +257,15 @@ network:
 
 Create ubuntu-playbook.yml
 ```
-- name: ubuntu config
-  hosts: ubuntu
+- name: rocky config
+  hosts: rocky
   tasks:
   - name: Create SSH directory
     file:
       path: "/home/{{ ansible_user }}/.ssh"
       state: directory
       mode: 0700
-  - name: Create authorized_keys file to store public key
+  - name: Create authorized_keys file to store keys
     file:
       path: "/home/{{ ansible_user }}/.ssh/authorized_keys"
       state: touch
@@ -293,20 +292,24 @@ Create ubuntu-playbook.yml
     hostname:
       name: "{{ hostname }}"
     become: yes
-  
+ 
   - name: Add localhost to hosts file
     lineinfile:
       path: /etc/hosts
       line: '127.0.1.1 {{ hostname }}'
     become: yes
 
-  - name: Run netplan
-    template:
-      src: netplan.j2
-      dest: /etc/netplan/00-installer-config.yaml
-      mode: 0644
-      owner: root
-      group: root
+  - name: Run nmcli
+    nmcli:
+      conn_name: "{{device}}"
+      ip4: "{{lan_ip}}/24"
+      gw4: "{{gateway}}"
+      state: present
+      type: ethernet
+      dns4:
+        - "{{name_server}}"
+        - "{{gateway}}"
+      method4: manual
     become: yes
 
   - name: Restart machine
@@ -314,6 +317,7 @@ Create ubuntu-playbook.yml
     become: yes
     async: 1
     poll: 0
+
 ```
 
 Create ubuntu.yaml
@@ -323,20 +327,17 @@ linux:
   children:
     ubuntu:
       hosts:
-        10.0.5.84:
+        [10.0.5.78](http://10.0.5.78/):
           hostname: ubuntu-1
           lan_ip: 10.0.5.30
-        10.0.5.85:
+        [10.0.5.79](http://10.0.5.79/):
           hostname: ubuntu-2
           lan_ip: 10.0.5.31
-        10.0.5.86:
-          hostname: ubuntu
-          lan_ip: 10.0.5.29
       vars:
         device: ens160
 
   vars:
-    public_key: "ssh-rsa insertpublickeyhere benji@xubuntu-wan"
+    public_key: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC9VNCcl6AYNkN8en/zrtxB1rOywNoUNbgsvAOQXQPAhcAaP/07WNARPu8pGbtqF1cr+jH8EBqGJG2IA0UrtpvbRmjOjDOsLAMQWSGfrHw0++LHc4fiO4j8rzlqeJa71VHxcIpxAB9PnFiOSN8NOGxb5dYZrPiaTBIKVNjZvLWql8dfWzk09WAl1oRySHSl24T7PB0oN7eOcIF9mAb8OUoabyTh6PR6PHO8vqejiLjM65tJYvUAbe4JtUvSt/J+gKogpfqPV1Kde7wHAOykawQGzhlDo1dhrIi7CIvSW4OrMAxIViysQ8yKESMOXcSdyAudNuAlxhe7/SB8Tni7vEYeBGyFeUonCZhMLPK9OQ5yOIL5rzRJwxR4VH/l5kfPJtFrcwq7zSCIU7Is4UwSdrukbSqx76RDzQgTE+5IHw9KdKnZZerMFec38PCvez5g+2U+UifaGR3sbESFlF+rrbbbukT+L3yx27T3ucf0DM0d6IBMkaEu/w5jkygZIL1L20s= benji@xubuntu-wan"
     ansible_user: rangeuser
     prefix: 24
     gateway: 10.0.5.2
@@ -350,4 +351,9 @@ Get-IP
 ansible-playbook -i inventories/linux.yaml --ask-pass ubuntu-playbook.yml -K
 Get-IP
 ```
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/6edd12ae-b5e3-4be7-86f3-642eb252f56c)
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/0ef0b7cb-426a-4b0e-afde-436c0ae5334e)
+
 
