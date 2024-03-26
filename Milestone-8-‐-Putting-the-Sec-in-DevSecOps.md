@@ -27,7 +27,23 @@ $cpuAmt = Read-Host "New CPU amount: "
 Edit-VM -vmName $vmName -memAmt $memAmt -cpuAmt $cpuAmt
 ```
 
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/17f55a32-c0eb-4b39-acce-f91dfdd52f19)
 
 Use Ansible to install a SIEM agent of your choice on a BLUE-LAN based system (not the SIEM).  
 - Your goal is to install the server and agent and get the events flowing without manual intervention.
+
+Make a wazuh Ubuntu clone
+- Update ubuntu.yaml:
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/3d62975a-e5e2-4643-8290-fa59a121ec63)
+
+- 480driver:
+'''
+New-linkedCloner -originalVM "xubuntu-base" -newVMName "wazuh" 
+Set-VMNetwork -vmName "wazuh" -networkName 'BLUE1-LAN' -esxi_host_name $conf.esxi_host_name -vcenter_server $conf.vcenter_server
+VMStart -vmToStart "wazuh"
+Get-IP -vCenterServer $conf.vcenter_server -vmName "wazuh" 
+'''
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/d8d90553-271f-417f-918c-317a100cb714)
 
