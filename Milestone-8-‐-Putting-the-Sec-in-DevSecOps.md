@@ -99,3 +99,57 @@ Run playbook
 ```
 ansible-playbook -i wazuh.yml wazuh-playbook.yml -K
 ```
+
+Install server via ansible
+```
+- name: Install server
+    ansible.builtin.shell:
+      cmd: bash ./wazuh-install.sh -a
+      chdir: /root
+    become: true
+```
+
+Pull and untar the tar file
+```
+  - name: Pull tar file #grab tar file from wazuh and bring to ansible, do a pull instead of push
+    ansible.builtin.fetch:
+      src: /root/wazuh-install-files.tar
+      dest: wazuh
+    become: true
+
+- name: Untar tar file
+  hosts: 127.0.0.1
+  tasks:
+  - name: Untar tar file
+    ansible.builtin.shell:
+      cmd: tar xf wazuh-install-files.tar
+      chdir: /home/benji/Documents/GitHub/NET-SEC-SYS-480-DevSecOps/ansible/wazuh/wazuh/10.0.5.29/root
+```
+
+Go back to Wazuh in Chrome and log in this time `https://10/0/5/29`
+
+
+Update playbook again:
+```
+- name: Create wazuh agent via remote
+  hosts: 10.0.5.30
+  tasks:
+  - name: Create wazuh agent 
+    ansible.builtin.copy:
+      src: wazuh-agent-4.3.10.deb
+      dest: /root
+    become: true
+  
+  - name: Installing wazuh agent
+    ansible.builtin.shell: |
+      sudo WAZUH_MANAGER='10.0.5.29' WAZUH_AGENT_GROUP='default' dpkg -i /root/wazuh-agent-4.3.10.deb
+      sudo systemctl daemon-reload
+      sudo systemctl enable wazuh-agent
+      sudo systemctl start wazuh-agent
+    become: true
+```
+
+
+
+
+
