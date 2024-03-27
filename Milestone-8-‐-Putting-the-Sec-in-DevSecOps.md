@@ -47,3 +47,21 @@ Get-IP -vCenterServer $conf.vcenter_server -vmName "wazuh"
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/d8d90553-271f-417f-918c-317a100cb714)
 
+Set networking on Wazuh:
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/9c5f8faf-74af-44a7-93fd-4fdb9c596592)
+
+On wazuh:
+```
+sudo -i
+curl -sO https://packages.wazuh.com/4.3/wazuh-install.sh
+sudo bash ./wazuh-install.sh -a
+sudo /var/ossec/bin/agent-auth -m 10.0.5.29 -u wazuh
+```
+
+Make wazuh credentials
+Go to Wazuh web client
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/f94e64f5-ad03-4a19-9d21-127b5509c545)
+
+
