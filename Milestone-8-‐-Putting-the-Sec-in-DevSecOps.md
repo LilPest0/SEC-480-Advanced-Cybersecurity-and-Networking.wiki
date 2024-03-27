@@ -85,6 +85,17 @@ linux:
 
 wazuh-playbook.yaml
 ```
-
+- name: Create wazuh server from remote
+  hosts: 10.0.5.29
+  tasks: 
+  - name: Create wazuh server
+    ansible.builtin.copy:
+      src: wazuh-install.sh
+      dest: /root
+    become: true
 ```
 
+Run playbook
+```
+ansible-playbook -i wazuh.yml wazuh-playbook.yml -K
+```
