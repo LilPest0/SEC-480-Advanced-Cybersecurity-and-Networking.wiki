@@ -51,6 +51,14 @@ Set networking on Wazuh:
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/9c5f8faf-74af-44a7-93fd-4fdb9c596592)
 
+On xubuntu wan, create a new wazuh directory in VSCode and cd into it
+```
+bash
+curl -sO https://packages.wazuh.com/4.3/wazuh-install.sh
+```
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/491a70a9-eb3d-46bc-96b0-d9e19a394822)
+
 Write ansible playbook to install Wazuh
 
 wazuh.yml:
@@ -79,3 +87,4 @@ wazuh-playbook.yaml
 ```
 
 ```
+
