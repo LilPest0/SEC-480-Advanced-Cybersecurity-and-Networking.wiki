@@ -51,17 +51,31 @@ Set networking on Wazuh:
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/9c5f8faf-74af-44a7-93fd-4fdb9c596592)
 
-On wazuh:
+Write ansible playbook to install Wazuh
+
+wazuh.yml:
 ```
-sudo -i
-curl -sO https://packages.wazuh.com/4.3/wazuh-install.sh
-sudo bash ./wazuh-install.sh -a
-sudo /var/ossec/bin/agent-auth -m 10.0.5.29 -u wazuh
+linux:
+  hosts:
+  children:    
+    ubuntu:
+      hosts:
+        10.0.5.29:
+          hostname: wazuh
+        10.0.5.30:
+          hostname: ubuntu-1
+      vars:
+        device: ens33
+  vars:
+    public_key: "ssh-rsa insertpublickeyhere benji@xubuntu-wan"
+    ansible_user: rangeuser
+    prefix: 24
+    gateway: 10.0.5.2
+    name_server: 10.0.5.5
+    domain: blue1.local
 ```
 
-Make wazuh credentials
-Go to Wazuh web client
+wazuh-playbook.yaml
+```
 
-![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/f94e64f5-ad03-4a19-9d21-127b5509c545)
-
-
+```
