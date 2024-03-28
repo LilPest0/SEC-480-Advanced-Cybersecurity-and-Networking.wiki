@@ -100,6 +100,8 @@ Run playbook
 ansible-playbook -i wazuh.yml wazuh-playbook.yml -K
 ```
 
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/28b91c28-169d-4796-90c8-307334081068)
+
 Install server via ansible
 ```
 - name: Install server
@@ -111,7 +113,7 @@ Install server via ansible
 
 Pull and untar the tar file
 ```
-  - name: Pull tar file #grab tar file from wazuh and bring to ansible, do a pull instead of push
+  - name: Pull tar file 
     ansible.builtin.fetch:
       src: /root/wazuh-install-files.tar
       dest: wazuh
@@ -123,11 +125,17 @@ Pull and untar the tar file
   - name: Untar tar file
     ansible.builtin.shell:
       cmd: tar xf wazuh-install-files.tar
-      chdir: /home/benji/Documents/GitHub/NET-SEC-SYS-480-DevSecOps/ansible/wazuh/wazuh/10.0.5.29/root
+      chdir: /home/benji/Documents/GitHub/SEC-480-Advanced-Cybersecurity-and-Networking/ansible/wazuh/wazuh/10.0.5.29/root
 ```
 
 Go back to Wazuh in Chrome and log in this time `https://10/0/5/29`
 
+- Command to find password (run on xubuntu-wan):
+```
+tar -O -xvf wazuh-install-files.tar wazuh-install-files/wazuh-passwords.txt
+```
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/5f13443c-5c8e-41d3-9ad6-1d9aabadb395)
 
 Update playbook again:
 ```
@@ -148,6 +156,7 @@ Update playbook again:
       sudo systemctl start wazuh-agent
     become: true
 ```
+
 
 
 
