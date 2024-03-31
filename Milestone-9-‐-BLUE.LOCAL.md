@@ -18,7 +18,7 @@
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/8742d3e0-d11b-4864-ae2c-5286bdeb5a68)
 
--480utils:
+- 480utils:
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/4eab3874-7448-4b37-a561-6bafdc53f7f3)
 
@@ -26,7 +26,7 @@
 
 ```
 ./480driver
-ssh benji@10.0.5.7
+ssh deployer@10.0.5.5
 ipconfig /all
 ```
 
@@ -59,6 +59,8 @@ dc-blue1
 
 SSH into dc-blue1 again
 ```
+ssh deployer@10.0.5.5
+pwsh
 hostname
 whoami
 Get-ADGroupMember -Identity "Domain Admins"
