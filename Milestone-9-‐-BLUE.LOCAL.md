@@ -64,5 +64,5 @@ pwsh
 hostname
 whoami
 Get-ADGroupMember -Identity "Domain Admins"
-Get-ADOrganizationalUnit -LDAPFilter '(name=*)' -SearchBase 'OU=BLUE1,DC=BLUE1,DC=LOCAL' | Format-Table Name
+Get-ADOrganizationalUnit -LDAPFilter '(name=*)' -SearchBase 'OU=BLUE1,DC=benji,DC=LOCAL' | Format-Table Name
 ```
