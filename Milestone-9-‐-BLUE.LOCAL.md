@@ -39,11 +39,23 @@ Create an Ansible Playbook to do the following on dc-blue1 to do the following
 
 windows.yml:
 
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/72872924-fa4b-404e-895d-107e712dfe3c)
 
 windows-playbook.yml:
 
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/38950688-63c0-4f6a-8711-30ebe7b68178)
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/c085ddaf-6b9f-40e6-8bd1-46370cea5573)
 
 ### Deliverable 2. In your video recording, show the successful execution of your playbook, login as a domain administrator via SSH and issue the following commands.
+
+Run playbook
+```
+ansible-playbook -i windows.yml windows-playbook.yml --ask-pass
+deployer
+benji.local
+dc-blue1
+```
 
 SSH into dc-blue1 again
 ```
