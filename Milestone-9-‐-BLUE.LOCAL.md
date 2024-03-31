@@ -31,8 +31,24 @@ ipconfig /all
 ```
 
 ## 9.2 ADDS Deployment
+Create an Ansible Playbook to do the following on dc-blue1 to do the following
+- Set the local admin password
+- Set the hostname (followed by reboot)
+- Create a New Forest/Domain called something like BLUE.local (reboot)
+- Create OU structure in AD
 
-- windows.yml:
+windows.yml:
 
 
-- windows-playbooks.yml:
+windows-playbook.yml:
+
+
+### Deliverable 2. In your video recording, show the successful execution of your playbook, login as a domain administrator via SSH and issue the following commands.
+
+SSH into dc-blue1 again
+```
+hostname
+whoami
+Get-ADGroupMember -Identity "Domain Admins"
+Get-ADOrganizationalUnit -LDAPFilter '(name=*)' -SearchBase 'OU=BLUE1,DC=BLUE1,DC=LOCAL' | Format-Table Name
+```
