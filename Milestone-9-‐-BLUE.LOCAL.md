@@ -26,7 +26,7 @@
 
 ```
 ./480driver
-ssh deployer@10.0.5.5
+ssh deployer@10.0.5.x
 ipconfig /all
 ```
 
@@ -59,7 +59,7 @@ dc-blue1
 
 SSH into dc-blue1 again
 ```
-ssh deployer@10.0.5.5
+ssh deployer@10.0.5.x
 pwsh
 hostname
 whoami
