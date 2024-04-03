@@ -6,7 +6,7 @@
 
 - 480driver:
 
-![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/63e4d8d2-0bc5-4aa2-9fe7-a99f506f6efe)
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/739ee5af-882f-4bc4-b318-d98d0b98fb1b)
 
 - 480utils:
 
@@ -39,13 +39,13 @@ Create an Ansible Playbook to do the following on dc-blue1 to do the following
 
 windows.yml:
 
-![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/72872924-fa4b-404e-895d-107e712dfe3c)
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/6405c203-8325-4d51-aa07-91629375bd1b)
 
 windows-playbook.yml:
 
-![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/38950688-63c0-4f6a-8711-30ebe7b68178)
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/9127e7cd-a747-4f56-a7f8-2b6bae45bbb5)
 
-![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/c085ddaf-6b9f-40e6-8bd1-46370cea5573)
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/3b1ec0b6-85de-46e4-96f3-b1fa1404ad0c)
 
 ### Deliverable 2. In your video recording, show the successful execution of your playbook, login as a domain administrator via SSH and issue the following commands.
 
