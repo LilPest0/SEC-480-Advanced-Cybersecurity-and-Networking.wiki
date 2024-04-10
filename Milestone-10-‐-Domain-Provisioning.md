@@ -11,3 +11,19 @@ Build an Ansible Playbook that
 
 ### Deliverable 1.  Demonstrate the completed run of your ansible playbook.  Login to your domain controller as domain admin and issue the appropriate powershell commands that show lookups on two AD-Users that are in different groups.  You should show the user's name, OU and assigned groups.
 
+## 10.2 File Services
+- Deploy a Server 2019, GUI or Server Core File Server
+- Create a playbook that
+ - Has a static IP address (pick one)
+ - Joins it to the domain
+- Create a file share for each group from above and allow read/write permissions to the appropriate groups in Active Directory.
+- Create a Group Policy Such that members of each group have mapped drives that point to their groups file share
+
+## 10.3 Windows 10
+- Deploy a Windows 10 Workstation
+- Create a playbook that
+ - Has a DHCP IP address
+ - Joins the workstation to the Domain
+
+### Deliverable 2.  Login to the domain as a member of at least two groups and demonstrate you have access to the groups file share but don't have access to another groups file share.  You can demo this through file explorer or powershell.
+
