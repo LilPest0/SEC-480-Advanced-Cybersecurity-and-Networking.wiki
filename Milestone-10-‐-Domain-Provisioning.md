@@ -60,7 +60,11 @@ ansible-galaxy collection install community.general
 ansible-galaxy collection install community.windows
 ```
 
-- Run playbook
+- Run playbook. Use inventory file from milestone 9
+
+```
+ansible-playbook -i windows.yml milestone10.yml -K
+```
 
 ### Deliverable 1.  Demonstrate the completed run of your ansible playbook.  Login to your domain controller as domain admin and issue the appropriate powershell commands that show lookups on two AD-Users that are in different groups.  You should show the user's name, OU and assigned groups.
 
