@@ -11,7 +11,7 @@ Build an Ansible Playbook that
 ```
 ---
 - name: Create AD Groups and Users from CSV
-  hosts: windows_servers
+  hosts: 10.0.5.81
   vars_prompt:
     - name: admin_user
       prompt: Enter admin username
