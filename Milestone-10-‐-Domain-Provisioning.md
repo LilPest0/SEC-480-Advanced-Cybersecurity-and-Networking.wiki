@@ -8,8 +8,63 @@ https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/blob/m
 Build an Ansible Playbook that 
 - Creates a group for each unique group in the CSV file and places that group in the groups OU created in milestone 9.
 - Creates a domain User and assigns that User to the appropriate group with a Random and Secure Password. 
+```
+---
+- name: Create AD Groups and Users from CSV
+  hosts: windows_servers
+  vars_prompt:
+    - name: admin_user
+      prompt: Enter admin username
+      private: no
+    - name: admin_pass
+      prompt: Enter admin password
+      private: yes
+    - name: domain_name
+      prompt: Enter domain name
+      private: no
+
+  tasks:
+    - name: Read CSV file
+      community.general.read_csv:
+        path: "/home/benji/Documents/GitHub/SEC-480-Advanced-Cybersecurity-and-Networking/ansible/cafemenu.csv"
+      register: csv_data
+
+    - name: Create Groups
+      community.windows.microsoft.ad.group:
+        name: "{{ item.Type }}"
+        ou: "OU=accounts/groups,DC=benji,DC=LOCAL"
+        state: present
+      loop: "{{ csv_data.list }}"
+      loop_control:
+        label: "{{ item.Drink }}"
+
+    - name: Generate random password
+      ansible.builtin.shell: "openssl rand -base64 12"
+      register: random_pass
+      changed_when: false
+
+    - name: Create Users
+      community.windows.microsoft.ad.user:
+        name: "{{ item.Drink }}"
+        password: "{{ random_pass.stdout }}"
+        ou: "OU=accounts,DC=benji,DC=LOCAL"
+        groups: "{{ item.Type }}"
+        state: present
+      loop: "{{ csv_data.list }}"
+      loop_control:
+        label: "{{ item.Drink }}"
+```
+
+```
+ansible-galaxy collection install community.general
+ansible-galaxy collection install community.windows
+```
+
+- Run playbook
 
 ### Deliverable 1.  Demonstrate the completed run of your ansible playbook.  Login to your domain controller as domain admin and issue the appropriate powershell commands that show lookups on two AD-Users that are in different groups.  You should show the user's name, OU and assigned groups.
+
+
 
 ## 10.2 File Services
 - Deploy a Server 2019, GUI or Server Core File Server
