@@ -20,6 +20,16 @@ Upload the ISO here
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/c02aee6a-879a-4edb-b14d-2427c2f8e9a7)
 
 - Install OpenSSH Server, disable IPv6
+
+```
+sudo dnf upgrade --refresh
+rpm -qa | grep openssh-server
+sudo dnf install openssh-server
+sudo systemctl enable sshd
+sudo systemctl start sshd
+```
+Disable ipv6 with `nmtui`
+
 - Use prep script from M4 *(prep script is an Ubuntu sealer, with Rocky there may be some things that are different, like the package manager for example, I’ll leave this to you to adjust!)
 - Power down, detach ISO, snapshot for FOG Base
 - Using your PowerCLI scripts and TechJournal you built for Milestones 4.2 & 4.3, create a new linked clone from your Rocky Base and name it “FOG”
