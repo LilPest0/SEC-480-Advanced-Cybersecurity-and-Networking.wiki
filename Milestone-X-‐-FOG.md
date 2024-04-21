@@ -1,0 +1,43 @@
+## Prep
+- Download a Rocky 8 minimal ISO from here: https://rockylinux.org/download/
+- Create a new VM, 2 CPU, 2GB RAM, and add a 2nd hard disk drive in the VM options *(this disk is important for this milestone!)
+- The demo video will mention this 2nd disk creation happening in Milestone 4, again, we are not using a base from M4, we are creating a new one now.
+- Install OpenSSH Server, disable IPv6
+- Use prep script from M4 *(prep script is an Ubuntu sealer, with Rocky there may be some things that are different, like the package manager for example, I’ll leave this to you to adjust!)
+- Power down, detach ISO, snapshot for FOG Base
+- Using your PowerCLI scripts and TechJournal you built for Milestones 4.2 & 4.3, create a new linked clone from your Rocky Base and name it “FOG”
+
+## Fog Installation Tasks
+_*Note: As explained above, their may be some discrepancies in the video_
+[Video 5.1](https://drive.google.com/file/d/1SvKK7z8B4tnCm7jNgKElpEuBAKsFXp61/view?usp=sharing)
+- create a fog sudo user
+- name the host (fog)
+- static IP of 10.0.17.5 (can use another if this is taken in your environment)
+- Add A and PTR records for your fog server
+- Configure the second disk (see demo)
+- Adjust SELinux - permissive or off, and allow FOG needed services through firewall
+- Install FOG (this may take some time, fog installer is slow, be patient!)
+
+## Image Capture Tasks
+[Video 5.2](https://drive.google.com/file/d/1iL0guYnOPxmIChsfxkMSZIFyU02XcxWC/view?usp=sharing)
+
+ - *From ~3m - Xm of the video, Devin will overview some PowerCLI basics, we’ve already done this so you can skip around as needed after the first 3 minutes
+ - *~18:25m in the video, Devin powers off too early when capturing, don’t make this mistake if you’re following step-by-step!
+ - *At the end, Devin notes that we will do this with another OS (other than xubuntu), that’s not the case, do this lab with xubuntu as the capture target and deployed OS.
+
+- Configure options 66 & 67 for DHCP on your DC1 (not your Blue DC, remember this was originally done before any of the Blue network was created)
+- From your xubuntu base image, Create a linked image of xubuntu-base called xubuntu-capture-target
+- Deploy your image to xubuntu-deploy
+
+## Deliverables
+
+Deliverable 1. Navigate to fog.yourname.local and show the fog dashboard with green circles indicating that fog and its storage services are up and running (see video 5.1).
+
+Deliverable 2. Show evidence of your xubuntu capture within fog's image management screen similar to this:
+
+Deliverable 3.  Show evidence of your xubuntu deploy by either capturing a video or screenshot of the Partclone deployment process similar to the one in Video 5.2
+
+Deliverable 4.  Pick any OS, Xubuntu is fine, and go through the base vm creation, fog capture and deploy process.  For Windows 10, you will need to sysprep an image just as you did for server 2019.  This is something we will need to do for future milestones anyway.
+
+Deliverable 5.  At the end of your video demonstration, capture a structured walk through of all the wiki content you generated in support of this milestone (this is instead of a link)
+
