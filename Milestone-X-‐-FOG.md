@@ -11,8 +11,14 @@ Upload the ISO here
 
 - Create a new VM, 2 CPU, 2GB RAM, and add a 2nd hard disk drive in the VM options *(this disk is important for this milestone!)
 
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/ce7fa7e6-3a10-40f5-9daf-5b57ba25a188)
 
 - The demo video will mention this 2nd disk creation happening in Milestone 4, again, we are not using a base from M4, we are creating a new one now.
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/fe9b749d-216a-4c01-b8b9-666cc9746908)
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/c02aee6a-879a-4edb-b14d-2427c2f8e9a7)
+
 - Install OpenSSH Server, disable IPv6
 - Use prep script from M4 *(prep script is an Ubuntu sealer, with Rocky there may be some things that are different, like the package manager for example, I’ll leave this to you to adjust!)
 - Power down, detach ISO, snapshot for FOG Base
