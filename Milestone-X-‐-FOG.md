@@ -1,6 +1,17 @@
 ## Prep
 - Download a Rocky 8 minimal ISO from here: https://rockylinux.org/download/
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/a58a1c37-3c73-4fde-93b9-a923d07b25dd)
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/0baba229-d050-4fbc-98cc-44e4669c77d9)
+
+Upload the ISO here
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/e728b64b-ab42-4b3c-bd8b-0f8e835e0523)
+
 - Create a new VM, 2 CPU, 2GB RAM, and add a 2nd hard disk drive in the VM options *(this disk is important for this milestone!)
+
+
 - The demo video will mention this 2nd disk creation happening in Milestone 4, again, we are not using a base from M4, we are creating a new one now.
 - Install OpenSSH Server, disable IPv6
 - Use prep script from M4 *(prep script is an Ubuntu sealer, with Rocky there may be some things that are different, like the package manager for example, I’ll leave this to you to adjust!)
