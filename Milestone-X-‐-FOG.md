@@ -28,11 +28,19 @@ sudo dnf install openssh-server
 sudo systemctl enable sshd
 sudo systemctl start sshd
 ```
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/d018d360-e34e-474c-9308-e0d9411911de)
+
 Disable ipv6 with `nmtui`
 
-- Use prep script from Milestone 4 *(prep script is an Ubuntu sealer, with Rocky there may be some things that are different, like the package manager for example, I’ll leave this to you to adjust!)
+- Use prep script from Milestone 4 *(prep script is an Ubuntu sealer, with Rocky there may be some things that are different, like the package manager for example, I’ll leave this to you to adjust!) **SKIP THIS IF YOU'RE UP TO DATE IN THE MILESTONES**
 - Power down, detach ISO, snapshot for FOG Base
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/0bce1da4-35ec-486d-897d-253f1b902dcd)
+
 - Using your PowerCLI scripts and TechJournal you built for Milestones 4.2 & 4.3, create a new linked clone from your Rocky Base and name it “FOG”
+
+
 
 ## Fog Installation Tasks
 _*Note: As explained above, their may be some discrepancies in the video_
