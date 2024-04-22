@@ -30,7 +30,7 @@ sudo systemctl start sshd
 ```
 Disable ipv6 with `nmtui`
 
-- Use prep script from M4 *(prep script is an Ubuntu sealer, with Rocky there may be some things that are different, like the package manager for example, I’ll leave this to you to adjust!)
+- Use prep script from Milestone 4 *(prep script is an Ubuntu sealer, with Rocky there may be some things that are different, like the package manager for example, I’ll leave this to you to adjust!)
 - Power down, detach ISO, snapshot for FOG Base
 - Using your PowerCLI scripts and TechJournal you built for Milestones 4.2 & 4.3, create a new linked clone from your Rocky Base and name it “FOG”
 
