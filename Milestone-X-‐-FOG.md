@@ -87,6 +87,7 @@ sudo firewall-cmd --add-service=tftp --permanent
  - *~18:25m in the video, Devin powers off too early when capturing, don’t make this mistake if you’re following step-by-step!
  - *At the end, Devin notes that we will do this with another OS (other than xubuntu), that’s not the case, do this lab with xubuntu as the capture target and deployed OS.
 
+
 - Configure options 66 & 67 for DHCP on your DC1 (not your Blue DC, remember this was originally done before any of the Blue network was created)
 - From your xubuntu base image, Create a linked image of xubuntu-base called xubuntu-capture-target
 - Deploy your image to xubuntu-deploy
