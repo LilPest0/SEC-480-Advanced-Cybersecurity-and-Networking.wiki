@@ -40,7 +40,9 @@ Disable ipv6 with `nmtui`
 
 - Using your PowerCLI scripts and TechJournal you built for Milestones 4.2 & 4.3, create a new linked clone from your Rocky Base and name it “FOG”
 
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/bdc36b42-3116-44f0-9c3a-01f26e3ba791)
 
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/d5dbf9c6-c133-400a-a0b5-1a1dd6af2ec6)
 
 ## Fog Installation Tasks
 _*Note: As explained above, their may be some discrepancies in the video_
