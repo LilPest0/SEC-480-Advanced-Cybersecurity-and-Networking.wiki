@@ -91,7 +91,12 @@ sudo firewall-cmd --add-service=tftp --permanent
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/388636eb-9945-4bf7-896f-0ae80fb2f38c)
 
 - From your xubuntu base image, Create a linked image of xubuntu-base called xubuntu-capture-target
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/db7cf5cb-4cba-4363-9541-9785aa9cabb9)
+
 - Deploy your image to xubuntu-deploy
+
+
 
 ## Deliverables
 
