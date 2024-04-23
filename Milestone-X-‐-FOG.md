@@ -66,6 +66,20 @@ _*Note: As explained above, their may be some discrepancies in the video_
 - Adjust SELinux - permissive or off, and allow FOG needed services through firewall
 - Install FOG (this may take some time, fog installer is slow, be patient!)
 
+If you can't see the webpage, ssh into FOG from xubuntu-wan and do this:
+```
+sudo firewall-cmd --add-service=dhcpv6-client --permanent
+sudo firewall-cmd --add-service=ftp --permanent
+sudo firewall-cmd --add-service=https --permanent
+sudo firewall-cmd --add-service=mountd --permanent
+sudo firewall-cmd --add-service=mysql --permanent
+sudo firewall-cmd --add-service=nfs --permanent
+sudo firewall-cmd --add-service=proxy-dhcp --permanent
+sudo firewall-cmd --add-service=rpc-bind --permanent
+sudo firewall-cmd --add-service=ssh --permanent
+sudo firewall-cmd --add-service=tftp --permanent
+```
+
 ## Image Capture Tasks
 [Video 5.2](https://drive.google.com/file/d/1iL0guYnOPxmIChsfxkMSZIFyU02XcxWC/view?usp=sharing)
 
