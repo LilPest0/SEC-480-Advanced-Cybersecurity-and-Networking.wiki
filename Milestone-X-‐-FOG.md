@@ -49,20 +49,22 @@ _*Note: As explained above, their may be some discrepancies in the video_
 [Video 5.1](https://drive.google.com/file/d/1SvKK7z8B4tnCm7jNgKElpEuBAKsFXp61/view?usp=sharing)
 - create a fog sudo user
 - name the host (fog)
-- static IP of 10.0.17.5 (can use another if this is taken in your environment)
-- Add A and PTR records for your fog server
-- Configure the second disk (see demo)
-- Adjust SELinux - permissive or off, and allow FOG needed services through firewall
-- Install FOG (this may take some time, fog installer is slow, be patient!)
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/9423ead1-3e0b-44c4-aac5-3852614b2fa6)
 
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/a61f8963-aac4-425f-b261-1a5b20ea1a9b)
+
+- static IP of 10.0.17.5 (can use another if this is taken in your environment)
+
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/2ebf1ddf-e1ff-4e9e-8899-75b7e7b18fa3)
 
-![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/a61f8963-aac4-425f-b261-1a5b20ea1a9b)
+- Add A and PTR records for your fog server
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/436c3520-e522-416e-a501-998615ddb8c4)
 
+- Configure the second disk (see demo)
+- Adjust SELinux - permissive or off, and allow FOG needed services through firewall
+- Install FOG (this may take some time, fog installer is slow, be patient!)
 
 ## Image Capture Tasks
 [Video 5.2](https://drive.google.com/file/d/1iL0guYnOPxmIChsfxkMSZIFyU02XcxWC/view?usp=sharing)
