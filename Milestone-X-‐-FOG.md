@@ -86,9 +86,10 @@ sudo firewall-cmd --add-service=tftp --permanent
  - *From ~3m - Xm of the video, Devin will overview some PowerCLI basics, we’ve already done this so you can skip around as needed after the first 3 minutes
  - *~18:25m in the video, Devin powers off too early when capturing, don’t make this mistake if you’re following step-by-step!
  - *At the end, Devin notes that we will do this with another OS (other than xubuntu), that’s not the case, do this lab with xubuntu as the capture target and deployed OS.
-
-
 - Configure options 66 & 67 for DHCP on your DC1 (not your Blue DC, remember this was originally done before any of the Blue network was created)
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/388636eb-9945-4bf7-896f-0ae80fb2f38c)
+
 - From your xubuntu base image, Create a linked image of xubuntu-base called xubuntu-capture-target
 - Deploy your image to xubuntu-deploy
 
