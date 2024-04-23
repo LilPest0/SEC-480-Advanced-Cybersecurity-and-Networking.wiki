@@ -94,9 +94,19 @@ sudo firewall-cmd --add-service=tftp --permanent
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/db7cf5cb-4cba-4363-9541-9785aa9cabb9)
 
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/24691871-c4ed-49cc-998c-660ce5fb697c)
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/7df40dcc-2cce-40c3-977c-072d95c98e11)
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/723cee1b-1fb6-4011-bb7c-e0f6bd26a695)
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/5de1cf93-667b-4e38-8ecc-959b8b0dce7d)
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/d4d86ed8-0c59-489b-bd87-9835f17ec7f8)
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/c61ad4ae-f944-45fe-a360-8ca8f573e76e)
+
 - Deploy your image to xubuntu-deploy
-
-
 
 ## Deliverables
 
