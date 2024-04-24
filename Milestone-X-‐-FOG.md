@@ -52,7 +52,7 @@ _*Note: As explained above, their may be some discrepancies in the video_
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/9423ead1-3e0b-44c4-aac5-3852614b2fa6)
 
-![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/1e62ac9d-cc58-4cdb-82e5-7270426cd9d1)
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/39aa1abc-349f-46be-b8c9-1e7fdb06bf25)
 
 - static IP of 10.0.17.5 (can use another if this is taken in your environment)
 
