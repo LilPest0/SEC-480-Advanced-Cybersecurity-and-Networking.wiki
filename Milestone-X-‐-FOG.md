@@ -121,12 +121,13 @@ Deliverable 1. Navigate to fog.yourname.local and show the fog dashboard with gr
 
 Deliverable 2. Show evidence of your xubuntu capture within fog's image management screen similar to this:
 
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/e5d35eda-017a-40be-b685-2b7e65f74a30)
 
 Deliverable 3.  Show evidence of your xubuntu deploy by either capturing a video or screenshot of the Partclone deployment process similar to the one in Video 5.2
 
 ![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/e2909f45-a787-4aac-938e-c73e445ad847)
 
-Deliverable 4.  Pick any OS, Xubuntu is fine, and go through the base vm creation, fog capture and deploy process.  For Windows 10, you will need to sysprep an image just as you did for server 2019.  This is something we will need to do for future milestones anyway.
+Deliverable 4.  Pick any OS, Xubuntu is fine, and go through the base vm creation, fog capture and deploy process.  For Windows 10, you will need to sysprep an image just as you did for server 2019. 
 
 - create new vm manually in esxi
 - dont need to attach iso to it
