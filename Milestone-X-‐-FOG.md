@@ -91,7 +91,9 @@ Note: Capture target must be a normally installed system before capturing. FOG c
  - *At the end, Devin notes that we will do this with another OS (other than xubuntu), that’s not the case, do this lab with xubuntu as the capture target and deployed OS.
 - Configure options 66 & 67 for DHCP on your DC1 (not your Blue DC, remember this was originally done before any of the Blue network was created)
 
-![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/388636eb-9945-4bf7-896f-0ae80fb2f38c)
+Note: I did this lab using UEFI instead of BIOS. I did this in collaboration with Ryan Gillen as he had never done it this way either.
+
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/042b5f3d-2a32-4c3f-a0d6-2a2ba1272889)
 
 - From your xubuntu base image, Create a linked image of xubuntu-base called xubuntu-capture-target
 
