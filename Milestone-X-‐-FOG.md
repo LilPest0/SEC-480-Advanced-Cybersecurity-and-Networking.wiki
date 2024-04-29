@@ -115,11 +115,20 @@ Note: Capture target must be a normally installed system before capturing. FOG c
 
 Deliverable 1. Navigate to fog.yourname.local and show the fog dashboard with green circles indicating that fog and its storage services are up and running (see video 5.1).
 
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/fd9954c9-f715-43ed-b36c-3a0233618c96)
+
 Deliverable 2. Show evidence of your xubuntu capture within fog's image management screen similar to this:
+
 
 Deliverable 3.  Show evidence of your xubuntu deploy by either capturing a video or screenshot of the Partclone deployment process similar to the one in Video 5.2
 
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/e2909f45-a787-4aac-938e-c73e445ad847)
+
 Deliverable 4.  Pick any OS, Xubuntu is fine, and go through the base vm creation, fog capture and deploy process.  For Windows 10, you will need to sysprep an image just as you did for server 2019.  This is something we will need to do for future milestones anyway.
+
+- create new vm manually in esxi
+- dont need to attach iso to it
+- need to set it up with uefi instead of bios
 
 Deliverable 5.  At the end of your video demonstration, capture a structured walk through of all the wiki content you generated in support of this milestone (this is instead of a link)
 
