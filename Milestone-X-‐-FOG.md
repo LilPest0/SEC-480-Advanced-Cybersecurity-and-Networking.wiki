@@ -81,6 +81,9 @@ sudo firewall-cmd --add-service=tftp --permanent
 ```
 
 ## Image Capture Tasks
+
+Note: Capture target must be a normally installed system before capturing. FOG can't capture an ISO.
+
 [Video 5.2](https://drive.google.com/file/d/1iL0guYnOPxmIChsfxkMSZIFyU02XcxWC/view?usp=sharing)
 
  - *From ~3m - Xm of the video, Devin will overview some PowerCLI basics, we’ve already done this so you can skip around as needed after the first 3 minutes
