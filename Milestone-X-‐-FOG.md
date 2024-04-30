@@ -93,7 +93,7 @@ Note: Capture target must be a normally installed system before capturing. FOG c
 
 Note: I did this lab using UEFI instead of BIOS. I did this in collaboration with Ryan Gillen as he had never done it this way either.
 
-![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/042b5f3d-2a32-4c3f-a0d6-2a2ba1272889)
+![image](https://github.com/LilPest0/SEC-480-Advanced-Cybersecurity-and-Networking/assets/90120192/657d952e-4392-40d0-b30c-208e537d209e)
 
 - From your xubuntu base image, Create a linked image of xubuntu-base called xubuntu-capture-target
 
